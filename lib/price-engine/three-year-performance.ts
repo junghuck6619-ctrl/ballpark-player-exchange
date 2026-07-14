@@ -1,0 +1,1 @@
+export function calculateRecentThreeYearScore(current:number,previous:number,twoYearsAgo:number,weights=[.5,.3,.2]){if(Math.abs(weights.reduce((a,b)=>a+b,0)-1)>.0001)throw new Error("최근 3년 가중치 합은 1이어야 합니다.");return current*weights[0]+previous*weights[1]+twoYearsAgo*weights[2];}

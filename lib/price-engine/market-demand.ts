@@ -1,0 +1,1 @@
+export function calculateMarketDemandScore(buyVolume:number,sellVolume:number,normalVolume=10_000){const total=buyVolume+sellVolume;if(total<=0)return 0;const ratio=(buyVolume-sellVolume)/total;const confidence=Math.min(1,total/normalVolume);return Math.round(ratio*confidence*100);}
