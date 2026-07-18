@@ -4,26 +4,28 @@ import { useEffect, useRef, useState } from "react";
 import rosterData from "./data/kbo-roster.json";
 
 type PlayerStatus="ACTIVE"|"HALTED"|"DELISTED";
-type GameLog={date:string;opponent:string;rawScore:number;performanceScore:number};
+type GameLog={date:string;opponent:string;rawScore:number;performanceScore:number;sampleSize?:number;reliability?:number;groupAverage?:number};
 type Weights={season:number;demand:number;three:number};
-type Player = { id: number; name: string; team: string; pos: string; price: number; change: number; volume: number; season: number; demand: number; three: number; color: string; stat: string; imageUrl?: string|null; number?: string; playerId?:string|null; gameLogs?:GameLog[]; status:PlayerStatus; event:string; maxIncrease:number; maxDecrease:number };
+type Player = { id: number; name: string; team: string; pos: string; price: number; change: number; volume: number; season: number; demand: number; three: number; color: string; stat: string; imageUrl?: string|null; number?: string; playerId?:string|null; gameLogs?:GameLog[]; rosterRole?:"STARTER"|"BENCH";pitcherRole?:string;comparisonGroup?:string;reliability?:number; status:PlayerStatus; event:string; maxIncrease:number; maxDecrease:number };
 type Holding = { playerId: number; quantity: number; average: number };
 type Account={id:string;nickname:string;role:"USER"|"ADMIN"};
 type TradeRecord={id:number;playerId:number;type:"매수"|"매도";quantity:number;price:number;date:string};
 type View = "홈" | "선수마켓" | "포트폴리오" | "랭킹" | "내 정보" | "관리자";
 
-const teamSeeds = rosterData.clubs.map(club=>({...club,players:club.players.map(player=>[player.name,player.pos,player.imageUrl,player.number,player.playerId,player.gameLogs] as const)}));
+const teamSeeds = rosterData.clubs.map(club=>({...club,players:club.players.map(player=>[player.name,player.pos,player.imageUrl,player.number,player.playerId,player.gameLogs,player.rosterRole,player.pitcherRole,player.comparisonGroup,player.reliability,player.seasonRelativeScore] as const)}));
 
 const changePattern=[4.8,-1.7,2.6,0.9,-3.2,6.1,-0.6,3.4,-2.1,1.3];
-const initialPlayers: Player[] = teamSeeds.flatMap((club,ti)=>club.players.map(([name,pos,imageUrl,number,playerId,gameLogs],pi)=>{
+const initialPlayers: Player[] = teamSeeds.flatMap((club,ti)=>club.players.map(([name,pos,imageUrl,number,playerId,gameLogs,rosterRole,pitcherRole,comparisonGroup,reliability,seasonRelativeScore],pi)=>{
   const id=ti*100+pi+1, star=Math.max(1,10-(pi%10));
-  return { id,name,team:club.team,pos,price:Math.round(1600+star*1650+ti*190),change:+(changePattern[(pi+ti)%10]+(ti%3)*.2).toFixed(1),volume:3200+star*1370+ti*311,season:28+star*5+(ti%4)*3,demand:-12+star*7-(ti%3)*2,three:24+star*6-(ti%4)*2,color:club.color,imageUrl,number,playerId,gameLogs,status:"ACTIVE" as PlayerStatus,event:"없음",maxIncrease:20,maxDecrease:20,stat:pos==="투수"?`ERA ${(2.15+(pi%10)*.21).toFixed(2)} · ${38+star*7} K`:`AVG .${238+star*8} · ${2+star*2} HR`};
+  return { id,name,team:club.team,pos,price:Math.round(1600+star*1650+ti*190),change:+(changePattern[(pi+ti)%10]+(ti%3)*.2).toFixed(1),volume:3200+star*1370+ti*311,season:seasonRelativeScore||0,demand:-12+star*7-(ti%3)*2,three:24+star*6-(ti%4)*2,color:club.color,imageUrl,number,playerId,gameLogs,rosterRole,pitcherRole,comparisonGroup,reliability,status:"ACTIVE" as PlayerStatus,event:"없음",maxIncrease:20,maxDecrease:20,stat:pos==="투수"?`${pitcherRole||"투수"} · 비교집단 상대점수 ${seasonRelativeScore||0}`:`${pos} · 비교집단 상대점수 ${seasonRelativeScore||0}`};
 }));
 
 const teams=teamSeeds.map(t=>t.team);
 
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR") + "P";
 const score = (p: Player) => p.season * .4 + p.demand * .4 + p.three * .2;
+const marketHour=()=>+new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",hour:"2-digit",hour12:false}).format(new Date());
+const isTradingOpen=()=>marketHour()>=12&&marketHour()<22;
 const weightedScore=(p:Player,w:Weights,performance=p.season)=>(performance*w.season+p.demand*w.demand+p.three*w.three)/100;
 function priceHistory(p:Player,w:Weights){
   const logs=p.gameLogs||[];let price=Math.max(100,Math.round(p.price/Math.max(.55,1+(logs.length*.001))));
@@ -47,6 +49,7 @@ export function Ballpark() {
   const [authOpen,setAuthOpen]=useState(false);
   const [authTarget,setAuthTarget]=useState<View|null>(null);
   const [records,setRecords]=useState<TradeRecord[]>([]);
+  useEffect(()=>{if(isTradingOpen())return;setPlayers(list=>list.map(p=>{const performance=p.gameLogs?.at(-1)?.performanceScore??p.season;const composite=weightedScore(p,weights,performance);const cap=composite>=0?p.maxIncrease:p.maxDecrease;const rate=Math.max(-cap,Math.min(cap,composite/100*cap))/100;return {...p,season:performance,price:Math.max(100,Math.round(p.price*(1+rate))),change:+(rate*100).toFixed(1)}}))},[]);
   const filtered = players.filter(p => (filter === "전체" || p.pos === filter || p.team === filter) && (p.name.includes(query) || p.team.includes(query))).sort((a,b)=>sort?(sort.direction==="desc"?b[sort.key]-a[sort.key]:a[sort.key]-b[sort.key]):a.id-b.id);
   const holdingsValue = holdings.reduce((sum, h) => sum + (players.find(p => p.id === h.playerId)?.price || 0) * h.quantity, 0);
   const cost = holdings.reduce((sum, h) => sum + h.average * h.quantity, 0);
@@ -69,7 +72,7 @@ export function Ballpark() {
     setRecords(list=>[{id:Date.now(),playerId:trade.player.id,type:trade.type,quantity,price:trade.player.price,date:new Date().toLocaleString("ko-KR")},...list]);
     setNotice(`${trade.player.name} ${quantity}주 ${trade.type}가 체결되었습니다.`); setTrade(null); setQuantity(1);
   }
-  function openTrade(type:"매수"|"매도",player:Player){if(!account){setAuthOpen(true);return setNotice("로그인 후 매수·매도할 수 있습니다.")}if(player.status!=="ACTIVE")return setNotice(player.status==="HALTED"?`${player.name} 선수는 현재 거래가 일시정지되어 있습니다.`:`${player.name} 선수는 상장폐지된 종목입니다.`);setTrade({type,player})}
+  function openTrade(type:"매수"|"매도",player:Player){if(!account){setAuthOpen(true);return setNotice("로그인 후 매수·매도할 수 있습니다.")}if(!isTradingOpen())return setNotice("거래 가능 시간은 매일 12:00~22:00입니다. 장 마감 중에는 경기 기록과 다음 시세가 반영됩니다.");if(player.status!=="ACTIVE")return setNotice(player.status==="HALTED"?`${player.name} 선수는 현재 거래가 일시정지되어 있습니다.`:`${player.name} 선수는 상장폐지된 종목입니다.`);setTrade({type,player})}
   function protectedView(target:View){if(!account){setAuthTarget(target);setAuthOpen(true);return}if(target==="관리자"&&account.role!=="ADMIN")return setNotice("관리자 계정으로 로그인해 주세요.");setView(target);setSelected(null)}
 
   function updatePrices() {
@@ -113,7 +116,7 @@ function Signal({title,badge,p,onPlayer}:{title:string;badge:string;p:Player;onP
 function Market({players,query,setQuery,filter,setFilter,sort,toggleSort,onPlayer,onTrade}:{players:Player[];query:string;setQuery:(s:string)=>void;filter:string;setFilter:(s:string)=>void;sort:{key:"price"|"change";direction:"desc"|"asc"}|null;toggleSort:(key:"price"|"change")=>void;onPlayer:(p:Player)=>void;onTrade:(t:"매수"|"매도",p:Player)=>void}) {
   const club=teamSeeds.find(t=>t.team===filter);
   const average=players.length?players.reduce((sum,p)=>sum+p.change,0)/players.length:0;
-  return <section className="page market-page">
+  return <section className="page market-page"><div className={`market-session ${isTradingOpen()?"open":"closed"}`}><b>{isTradingOpen()?"● 정규장 거래 중":"● 장 마감 · 기록 반영 중"}</b><span>매매 가능 시간 12:00~22:00</span><small>{isTradingOpen()?"지금 매수·매도할 수 있습니다.":"경기 성적을 비교집단 기준으로 계산해 다음 시세에 반영합니다."}</small></div>
     <p className="eyebrow">OFFICIAL KBO ACTIVE ROSTER · {initialPlayers.length} PLAYERS</p>
     <div className="title"><div><h1>선수 마켓</h1><p>KBO 10개 구단의 1군 등록 선수와 후보 선수 시세를 비교해보세요.</p></div><label className="search">⌕<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="선수명 또는 팀 검색"/></label></div>
     <div className="filter-label">구단 선택</div>
@@ -174,4 +177,4 @@ function TradeModal({trade,quantity,setQuantity,balance,holding,close,execute}:{
 function AuthModal({close,success}:{close:()=>void;success:(account:Account)=>void}){const [mode,setMode]=useState<"login"|"signup">("login");const [id,setId]=useState("");const [password,setPassword]=useState("");const [nickname,setNickname]=useState("");const [error,setError]=useState("");function submit(e:React.FormEvent){e.preventDefault();if(mode==="login"&&id==="junghuck6619"&&password==="7870")return success({id,nickname:"관리자",role:"ADMIN"});if(mode==="signup"){if(!id.trim()||password.length<4||!nickname.trim())return setError("아이디, 4자리 이상 비밀번호, 닉네임을 입력해 주세요.");return success({id:id.trim(),nickname:nickname.trim(),role:"USER"})}if(id.trim()&&password.length>=4)return success({id:id.trim(),nickname:id.trim(),role:"USER"});setError("아이디와 비밀번호를 확인해 주세요.")}return <div className="modal-bg"><form className="modal auth-modal" onSubmit={submit}><button type="button" className="x" onClick={close}>×</button><p className="eyebrow">BALLPARK ACCOUNT</p><h2>{mode==="login"?"로그인":"회원가입"}</h2><div className="auth-tabs"><button type="button" className={mode==="login"?"active":""} onClick={()=>setMode("login")}>로그인</button><button type="button" className={mode==="signup"?"active":""} onClick={()=>setMode("signup")}>회원가입</button></div><label><span>아이디</span><input required value={id} onChange={e=>setId(e.target.value)} placeholder="아이디 입력"/></label><label><span>비밀번호</span><input required type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="비밀번호 입력"/></label>{mode==="signup"&&<label><span>닉네임</span><input required value={nickname} onChange={e=>setNickname(e.target.value)} placeholder="마켓에서 사용할 닉네임"/></label>}{error&&<p className="auth-error">{error}</p>}<button className="confirm auth-confirm">{mode==="login"?"로그인":"계정 만들기"}</button><small className="auth-help">로그인해야 차트 열람과 매수·매도가 가능합니다.</small></form></div>}
 
 function MyAccount({account,setAccount,records,players,logout}:{account:Account;setAccount:(a:Account)=>void;records:TradeRecord[];players:Player[];logout:()=>void}){const [editing,setEditing]=useState(false);const [nickname,setNickname]=useState(account.nickname);return <section className="page account-page"><p className="eyebrow">MY BALLPARK</p><div className="account-head"><div><span className="profile-avatar">{account.nickname[0]}</span><div><h1>{account.nickname}님</h1><p>@{account.id} · {account.role==="ADMIN"?"관리자 계정":"일반 회원"}</p></div></div><div><button onClick={()=>setEditing(true)}>정보 수정</button><button className="logout" onClick={logout}>로그아웃</button></div></div><div className="account-grid"><div className="account-card"><small>전체 거래</small><b>{records.length}건</b><p>매수 {records.filter(r=>r.type==="매수").length}건 · 매도 {records.filter(r=>r.type==="매도").length}건</p></div><div className="account-card"><small>가입 계정</small><b>{account.role==="ADMIN"?"ADMIN":"MEMBER"}</b><p>Ballpark 개인 거래 기록</p></div></div><div className="history-card"><p className="eyebrow">TRANSACTION HISTORY</p><h2>내 거래 내역</h2><div className="transaction-list">{records.map(r=>{const p=players.find(p=>p.id===r.playerId);return <div key={r.id}><span className={`trade-type ${r.type==="매수"?"buy":"sell"}`}>{r.type}</span><span><b>{p?.name||"선수"}</b><small>{r.date}</small></span><span><b>{r.quantity}주</b><small>체결 수량</small></span><span><b>{fmt(r.price)}</b><small>체결 가격</small></span><strong>{fmt(r.price*r.quantity)}</strong></div>})}{!records.length&&<div className="empty-history">아직 거래 내역이 없습니다.</div>}</div></div>{editing&&<div className="modal-bg"><form className="modal" onSubmit={e=>{e.preventDefault();setAccount({...account,nickname:nickname.trim()||account.nickname});setEditing(false)}}><button type="button" className="x" onClick={()=>setEditing(false)}>×</button><p className="eyebrow">PROFILE EDIT</p><h2>정보 수정</h2><label className="profile-edit"><span>닉네임</span><input value={nickname} onChange={e=>setNickname(e.target.value)}/></label><button className="confirm auth-confirm">변경사항 저장</button></form></div>}</section>}
-function PlayerMark({p}:{p:Player}) { return <span className="player-mark" role="img" aria-label={`${p.name} KBO 등록 사진`} style={{"--player":p.color,"--tone":`${(p.id*37)%360}`} as React.CSSProperties}><i className="portrait-head"/><i className="portrait-body"/>{p.imageUrl&&<img src={p.imageUrl} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none"}}/>}</span> }
+function PlayerMark({p}:{p:Player}) { return <span className="player-mark" role="img" aria-label={`${p.name} KBO 등록 사진`} style={{"--player":p.color,"--tone":`${(p.id*37)%360}`} as React.CSSProperties}><i className="portrait-head"/><i className="portrait-body"/>{p.imageUrl&&<img src={p.imageUrl} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none"}}/>}{p.rosterRole==="BENCH"&&<small className="bench-badge">후보</small>}</span> }

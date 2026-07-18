@@ -18,6 +18,8 @@ while((match=tablePattern.exec(register))){
   const positions=["투수","포수","내야수","외야수"];
   const players=[];
   for(let i=2;i<6;i++)for(const li of cells[i]?.matchAll(/<li>([^<]+)\(([^)]+)\)<\/li>/g)??[])players.push({name:clean(li[1]),number:li[2],pos:positions[i-2]});
+  const starterSlots={투수:5,포수:1,내야수:2,외야수:2};
+  for(const player of players){player.rosterRole=starterSlots[player.pos]>0?"STARTER":"BENCH";starterSlots[player.pos]--}
   clubs.push({team,...teamMeta[team],logoUrl:`${CDN}/emblem/regular/2026/emblem_${teamMeta[team].code}.png`,players});
 }
 async function enrich(club,player){
@@ -47,7 +49,7 @@ async function dailyHistory(player){
       }else{
         rawScore=number(cells[7])+number(cells[8])+number(cells[9])*2+number(cells[10])*4+number(cells[14])*.5+number(cells[12])+number(cells[11])*.5+number(cells[6])*.5-number(cells[16])*.3-number(cells[17])*.5;
       }
-      return {date:`2026-${cells[0].replace(".","-")}`,opponent:cells[1],rawScore:+rawScore.toFixed(2),performanceScore:+Math.max(-100,Math.min(100,rawScore*10)).toFixed(1)};
+      return {date:`2026-${cells[0].replace(".","-")}`,opponent:cells[1],rawScore:+rawScore.toFixed(2),sampleSize:+(pitcher?innings(cells[6]):number(cells[4])).toFixed(2),appearance:pitcher?cells[2]:null,result:pitcher?cells[3]:null,performanceScore:0};
     });
   }catch{return []}
 }
@@ -57,6 +59,29 @@ await Promise.all(Array.from({length:12},worker));
 const historyQueue=clubs.flatMap(club=>club.players);cursor=0;
 async function historyWorker(){while(cursor<historyQueue.length){const player=historyQueue[cursor++];player.gameLogs=await dailyHistory(player)}}
 await Promise.all(Array.from({length:10},historyWorker));
+for(const player of historyQueue){
+  if(player.pos==="투수"){
+    const starts=player.gameLogs.filter(log=>log.appearance?.includes("선발")).length;
+    const saves=player.gameLogs.filter(log=>log.result?.includes("세")).length;
+    const holds=player.gameLogs.filter(log=>log.result?.includes("홀")).length;
+    player.pitcherRole=starts>=Math.max(2,player.gameLogs.length*.35)?"선발":saves>holds?"마무리":"구원";
+  }
+  player.comparisonGroup=player.pos==="투수"?`투수-${player.pitcherRole}`:`타자-${player.pos}`;
+}
+const dates=[...new Set(historyQueue.flatMap(player=>player.gameLogs.map(log=>log.date)))].sort();
+const cumulative=new Map(historyQueue.map(player=>[player,{raw:0,sample:0}]));
+for(const date of dates){
+  for(const player of historyQueue)for(const log of player.gameLogs.filter(log=>log.date===date)){const state=cumulative.get(player);state.raw+=log.rawScore;state.sample+=log.sampleSize}
+  const groups=new Map();
+  for(const player of historyQueue){const state=cumulative.get(player);if(!state.sample)continue;const group=groups.get(player.comparisonGroup)||[];group.push({player,value:state.raw/state.sample});groups.set(player.comparisonGroup,group)}
+  for(const members of groups.values()){
+    const mean=members.reduce((sum,item)=>sum+item.value,0)/members.length;
+    const variance=members.reduce((sum,item)=>sum+(item.value-mean)**2,0)/Math.max(1,members.length);
+    const deviation=Math.sqrt(variance)||1;
+    for(const {player,value} of members){const state=cumulative.get(player);const threshold=player.pos==="투수"?20:60;const reliability=state.sample/(state.sample+threshold);const normalized=Math.max(-100,Math.min(100,(value-mean)/deviation*33.333*reliability));for(const log of player.gameLogs.filter(log=>log.date===date)){log.performanceScore=+normalized.toFixed(1);log.reliability=+reliability.toFixed(3);log.groupAverage=+mean.toFixed(3)}}
+  }
+}
+for(const player of historyQueue){const last=player.gameLogs.at(-1);player.reliability=last?.reliability||0;player.seasonRelativeScore=last?.performanceScore||0}
 await mkdir("app/data",{recursive:true});
 await writeFile("app/data/kbo-roster.json",JSON.stringify({updatedAt:new Date().toISOString(),source:`${BASE}/Player/RegisterAll.aspx`,clubs},null,2),"utf8");
 console.log(`${clubs.length} clubs, ${clubs.reduce((n,c)=>n+c.players.length,0)} active roster players synced`);
