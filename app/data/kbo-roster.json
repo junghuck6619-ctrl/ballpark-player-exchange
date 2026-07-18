@@ -1,0 +1,2175 @@
+{
+  "updatedAt": "2026-07-18T16:34:46.097Z",
+  "source": "https://www.koreabaseball.com/Player/RegisterAll.aspx",
+  "clubs": [
+    {
+      "team": "삼성",
+      "full": "삼성 라이온즈",
+      "color": "#1965b3",
+      "code": "SS",
+      "logoUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblem_SS.png",
+      "players": [
+        {
+          "name": "미야지",
+          "number": "15",
+          "pos": "투수",
+          "playerId": "56415",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56415.jpg"
+        },
+        {
+          "name": "이재희",
+          "number": "17",
+          "pos": "투수",
+          "playerId": "51460",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51460.jpg"
+        },
+        {
+          "name": "원태인",
+          "number": "18",
+          "pos": "투수",
+          "playerId": "69446",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69446.jpg"
+        },
+        {
+          "name": "이승현",
+          "number": "26",
+          "pos": "투수",
+          "playerId": "51454",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51454.jpg"
+        },
+        {
+          "name": "김태훈",
+          "number": "27",
+          "pos": "투수",
+          "playerId": "62360",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62360.jpg"
+        },
+        {
+          "name": "이승민",
+          "number": "28",
+          "pos": "투수",
+          "playerId": "50464",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50464.jpg"
+        },
+        {
+          "name": "임기영",
+          "number": "38",
+          "pos": "투수",
+          "playerId": "62754",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62754.jpg"
+        },
+        {
+          "name": "양창섭",
+          "number": "42",
+          "pos": "투수",
+          "playerId": "68415",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68415.jpg"
+        },
+        {
+          "name": "이재익",
+          "number": "45",
+          "pos": "투수",
+          "playerId": "63492",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63492.jpg"
+        },
+        {
+          "name": "이승현",
+          "number": "57",
+          "pos": "투수",
+          "playerId": "51454",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51454.jpg"
+        },
+        {
+          "name": "페덱",
+          "number": "59",
+          "pos": "투수",
+          "playerId": "56459",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56459.jpg"
+        },
+        {
+          "name": "김재윤",
+          "number": "62",
+          "pos": "투수",
+          "playerId": "65062",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65062.jpg"
+        },
+        {
+          "name": "정재훈",
+          "number": "69",
+          "pos": "투수",
+          "playerId": "56469",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56469.jpg"
+        },
+        {
+          "name": "김도환",
+          "number": "24",
+          "pos": "포수",
+          "playerId": "69442",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69442.jpg"
+        },
+        {
+          "name": "장승현",
+          "number": "46",
+          "pos": "포수",
+          "playerId": "63202",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63202.jpg"
+        },
+        {
+          "name": "강민호",
+          "number": "47",
+          "pos": "포수",
+          "playerId": "74540",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/74540.jpg"
+        },
+        {
+          "name": "디아즈",
+          "number": "0",
+          "pos": "내야수",
+          "playerId": "54400",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54400.jpg"
+        },
+        {
+          "name": "류지혁",
+          "number": "16",
+          "pos": "내야수",
+          "playerId": "62234",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62234.jpg"
+        },
+        {
+          "name": "이해승",
+          "number": "3",
+          "pos": "내야수",
+          "playerId": "69416",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69416.jpg"
+        },
+        {
+          "name": "김영웅",
+          "number": "30",
+          "pos": "내야수",
+          "playerId": "52430",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52430.jpg"
+        },
+        {
+          "name": "양우현",
+          "number": "53",
+          "pos": "내야수",
+          "playerId": "69403",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69403.jpg"
+        },
+        {
+          "name": "심재훈",
+          "number": "6",
+          "pos": "내야수",
+          "playerId": "55438",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55438.jpg"
+        },
+        {
+          "name": "전병우",
+          "number": "61",
+          "pos": "내야수",
+          "playerId": "65586",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65586.jpg"
+        },
+        {
+          "name": "김헌곤",
+          "number": "32",
+          "pos": "외야수",
+          "playerId": "61404",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/61404.jpg"
+        },
+        {
+          "name": "최형우",
+          "number": "34",
+          "pos": "외야수",
+          "playerId": "72443",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/72443.jpg"
+        },
+        {
+          "name": "김성윤",
+          "number": "39",
+          "pos": "외야수",
+          "playerId": "67449",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67449.jpg"
+        },
+        {
+          "name": "김현준",
+          "number": "44",
+          "pos": "외야수",
+          "playerId": "51417",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51417.jpg"
+        },
+        {
+          "name": "구자욱",
+          "number": "5",
+          "pos": "외야수",
+          "playerId": "62404",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62404.jpg"
+        },
+        {
+          "name": "김지찬",
+          "number": "58",
+          "pos": "외야수",
+          "playerId": "50458",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50458.jpg"
+        },
+        {
+          "name": "박승규",
+          "number": "66",
+          "pos": "외야수",
+          "playerId": "69418",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69418.jpg"
+        }
+      ]
+    },
+    {
+      "team": "LG",
+      "full": "LG 트윈스",
+      "color": "#b51f39",
+      "code": "LG",
+      "logoUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblem_LG.png",
+      "players": [
+        {
+          "name": "임찬규",
+          "number": "1",
+          "pos": "투수",
+          "playerId": "61101",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/61101.jpg"
+        },
+        {
+          "name": "함덕주",
+          "number": "11",
+          "pos": "투수",
+          "playerId": "63248",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63248.jpg"
+        },
+        {
+          "name": "우강훈",
+          "number": "20",
+          "pos": "투수",
+          "playerId": "51526",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51526.jpg"
+        },
+        {
+          "name": "이우찬",
+          "number": "21",
+          "pos": "투수",
+          "playerId": "61145",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/61145.jpg"
+        },
+        {
+          "name": "손주영",
+          "number": "29",
+          "pos": "투수",
+          "playerId": "67143",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67143.jpg"
+        },
+        {
+          "name": "톨허스트",
+          "number": "30",
+          "pos": "투수",
+          "playerId": "55130",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55130.jpg"
+        },
+        {
+          "name": "이정용",
+          "number": "31",
+          "pos": "투수",
+          "playerId": "69134",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69134.jpg"
+        },
+        {
+          "name": "김진성",
+          "number": "42",
+          "pos": "투수",
+          "playerId": "75867",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/75867.jpg"
+        },
+        {
+          "name": "김진수",
+          "number": "45",
+          "pos": "투수",
+          "playerId": "51154",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51154.jpg"
+        },
+        {
+          "name": "리오스",
+          "number": "46",
+          "pos": "투수",
+          "playerId": "56146",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56146.jpg"
+        },
+        {
+          "name": "김윤식",
+          "number": "47",
+          "pos": "투수",
+          "playerId": "50157",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50157.jpg"
+        },
+        {
+          "name": "박시원",
+          "number": "58",
+          "pos": "투수",
+          "playerId": "55121",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55121.jpg"
+        },
+        {
+          "name": "김영우",
+          "number": "67",
+          "pos": "투수",
+          "playerId": "55167",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55167.jpg"
+        },
+        {
+          "name": "웰스",
+          "number": "68",
+          "pos": "투수",
+          "playerId": "55348",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55348.jpg"
+        },
+        {
+          "name": "박동원",
+          "number": "27",
+          "pos": "포수",
+          "playerId": "79365",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79365.jpg"
+        },
+        {
+          "name": "이주헌",
+          "number": "63",
+          "pos": "포수",
+          "playerId": "52154",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52154.jpg"
+        },
+        {
+          "name": "강민균",
+          "number": "00",
+          "pos": "내야수",
+          "playerId": "53103",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53103.jpg"
+        },
+        {
+          "name": "오지환",
+          "number": "10",
+          "pos": "내야수",
+          "playerId": "79109",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79109.jpg"
+        },
+        {
+          "name": "문보경",
+          "number": "2",
+          "pos": "내야수",
+          "playerId": "69102",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69102.jpg"
+        },
+        {
+          "name": "오스틴",
+          "number": "23",
+          "pos": "내야수",
+          "playerId": "53123",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53123.jpg"
+        },
+        {
+          "name": "신민재",
+          "number": "4",
+          "pos": "내야수",
+          "playerId": "65207",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65207.jpg"
+        },
+        {
+          "name": "천성호",
+          "number": "53",
+          "pos": "내야수",
+          "playerId": "50054",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50054.jpg"
+        },
+        {
+          "name": "문정빈",
+          "number": "56",
+          "pos": "내야수",
+          "playerId": "52121",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52121.jpg"
+        },
+        {
+          "name": "구본혁",
+          "number": "6",
+          "pos": "내야수",
+          "playerId": "69100",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69100.jpg"
+        },
+        {
+          "name": "이영빈",
+          "number": "7",
+          "pos": "내야수",
+          "playerId": "51100",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51100.jpg"
+        },
+        {
+          "name": "박해민",
+          "number": "17",
+          "pos": "외야수",
+          "playerId": "62415",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62415.jpg"
+        },
+        {
+          "name": "홍창기",
+          "number": "51",
+          "pos": "외야수",
+          "playerId": "66108",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66108.jpg"
+        },
+        {
+          "name": "이재원",
+          "number": "52",
+          "pos": "외야수",
+          "playerId": "68106",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68106.jpg"
+        },
+        {
+          "name": "송찬의",
+          "number": "55",
+          "pos": "외야수",
+          "playerId": "68110",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68110.jpg"
+        },
+        {
+          "name": "문성주",
+          "number": "8",
+          "pos": "외야수",
+          "playerId": "68119",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68119.jpg"
+        }
+      ]
+    },
+    {
+      "team": "KT",
+      "full": "KT 위즈",
+      "color": "#222222",
+      "code": "KT",
+      "logoUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblem_KT.png",
+      "players": [
+        {
+          "name": "스기모토",
+          "number": "11",
+          "pos": "투수",
+          "playerId": "56011",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56011.jpg"
+        },
+        {
+          "name": "우규민",
+          "number": "12",
+          "pos": "투수",
+          "playerId": "73117",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/73117.jpg"
+        },
+        {
+          "name": "배제성",
+          "number": "19",
+          "pos": "투수",
+          "playerId": "65516",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65516.jpg"
+        },
+        {
+          "name": "전용주",
+          "number": "29",
+          "pos": "투수",
+          "playerId": "69047",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69047.jpg"
+        },
+        {
+          "name": "소형준",
+          "number": "30",
+          "pos": "투수",
+          "playerId": "50030",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50030.jpg"
+        },
+        {
+          "name": "사우어",
+          "number": "32",
+          "pos": "투수",
+          "playerId": "56032",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56032.jpg"
+        },
+        {
+          "name": "이상동",
+          "number": "37",
+          "pos": "투수",
+          "playerId": "69054",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69054.jpg"
+        },
+        {
+          "name": "주권",
+          "number": "38",
+          "pos": "투수",
+          "playerId": "65060",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65060.jpg"
+        },
+        {
+          "name": "손동현",
+          "number": "41",
+          "pos": "투수",
+          "playerId": "69041",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69041.jpg"
+        },
+        {
+          "name": "로건",
+          "number": "43",
+          "pos": "투수",
+          "playerId": "55912",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55912.jpg"
+        },
+        {
+          "name": "오원석",
+          "number": "47",
+          "pos": "투수",
+          "playerId": "50859",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50859.jpg"
+        },
+        {
+          "name": "박영현",
+          "number": "60",
+          "pos": "투수",
+          "playerId": "52060",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52060.jpg"
+        },
+        {
+          "name": "박지훈",
+          "number": "66",
+          "pos": "투수",
+          "playerId": "56066",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56066.jpg"
+        },
+        {
+          "name": "장성우",
+          "number": "22",
+          "pos": "포수",
+          "playerId": "78548",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/78548.jpg"
+        },
+        {
+          "name": "조대현",
+          "number": "42",
+          "pos": "포수",
+          "playerId": "68089",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68089.jpg"
+        },
+        {
+          "name": "한승택",
+          "number": "45",
+          "pos": "포수",
+          "playerId": "63722",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63722.jpg"
+        },
+        {
+          "name": "허경민",
+          "number": "13",
+          "pos": "내야수",
+          "playerId": "79240",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79240.jpg"
+        },
+        {
+          "name": "힐리어드",
+          "number": "34",
+          "pos": "내야수",
+          "playerId": "56034",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56034.jpg"
+        },
+        {
+          "name": "오윤석",
+          "number": "4",
+          "pos": "내야수",
+          "playerId": "64504",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64504.jpg"
+        },
+        {
+          "name": "권동진",
+          "number": "52",
+          "pos": "내야수",
+          "playerId": "51003",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51003.jpg"
+        },
+        {
+          "name": "장준원",
+          "number": "56",
+          "pos": "내야수",
+          "playerId": "64115",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64115.jpg"
+        },
+        {
+          "name": "김상수",
+          "number": "7",
+          "pos": "내야수",
+          "playerId": "79402",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79402.jpg"
+        },
+        {
+          "name": "류현인",
+          "number": "9",
+          "pos": "내야수",
+          "playerId": "53036",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53036.jpg"
+        },
+        {
+          "name": "김현수",
+          "number": "10",
+          "pos": "외야수",
+          "playerId": "76290",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/76290.jpg"
+        },
+        {
+          "name": "안현민",
+          "number": "23",
+          "pos": "외야수",
+          "playerId": "52001",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52001.jpg"
+        },
+        {
+          "name": "배정대",
+          "number": "27",
+          "pos": "외야수",
+          "playerId": "64166",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64166.jpg"
+        },
+        {
+          "name": "최원준",
+          "number": "3",
+          "pos": "외야수",
+          "playerId": "66606",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66606.jpg"
+        },
+        {
+          "name": "이정훈",
+          "number": "33",
+          "pos": "외야수",
+          "playerId": "67644",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67644.jpg"
+        },
+        {
+          "name": "장진혁",
+          "number": "51",
+          "pos": "외야수",
+          "playerId": "66706",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66706.jpg"
+        },
+        {
+          "name": "김민혁",
+          "number": "53",
+          "pos": "외야수",
+          "playerId": "64004",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64004.jpg"
+        }
+      ]
+    },
+    {
+      "team": "KIA",
+      "full": "KIA 타이거즈",
+      "color": "#e32b35",
+      "code": "HT",
+      "logoUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblem_HT.png",
+      "players": [
+        {
+          "name": "곽도규",
+          "number": "0",
+          "pos": "투수",
+          "playerId": "53609",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53609.jpg"
+        },
+        {
+          "name": "조상우",
+          "number": "11",
+          "pos": "투수",
+          "playerId": "63342",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63342.jpg"
+        },
+        {
+          "name": "이형범",
+          "number": "28",
+          "pos": "투수",
+          "playerId": "62951",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62951.jpg"
+        },
+        {
+          "name": "올러",
+          "number": "33",
+          "pos": "투수",
+          "playerId": "55633",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55633.jpg"
+        },
+        {
+          "name": "네일",
+          "number": "40",
+          "pos": "투수",
+          "playerId": "54640",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54640.jpg"
+        },
+        {
+          "name": "이태양",
+          "number": "44",
+          "pos": "투수",
+          "playerId": "60768",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/60768.jpg"
+        },
+        {
+          "name": "이의리",
+          "number": "48",
+          "pos": "투수",
+          "playerId": "51648",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51648.jpg"
+        },
+        {
+          "name": "김범수",
+          "number": "49",
+          "pos": "투수",
+          "playerId": "65769",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65769.jpg"
+        },
+        {
+          "name": "전상현",
+          "number": "51",
+          "pos": "투수",
+          "playerId": "66609",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66609.jpg"
+        },
+        {
+          "name": "양현종",
+          "number": "54",
+          "pos": "투수",
+          "playerId": "77637",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/77637.jpg"
+        },
+        {
+          "name": "한재승",
+          "number": "55",
+          "pos": "투수",
+          "playerId": "51994",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51994.jpg"
+        },
+        {
+          "name": "김시훈",
+          "number": "61",
+          "pos": "투수",
+          "playerId": "68928",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68928.jpg"
+        },
+        {
+          "name": "정해영",
+          "number": "62",
+          "pos": "투수",
+          "playerId": "50662",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50662.jpg"
+        },
+        {
+          "name": "시라카와",
+          "number": "63",
+          "pos": "투수",
+          "playerId": "54843",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54843.jpg"
+        },
+        {
+          "name": "성영탁",
+          "number": "65",
+          "pos": "투수",
+          "playerId": "54610",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54610.jpg"
+        },
+        {
+          "name": "주효상",
+          "number": "22",
+          "pos": "포수",
+          "playerId": "66354",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66354.jpg"
+        },
+        {
+          "name": "한준수",
+          "number": "25",
+          "pos": "포수",
+          "playerId": "68646",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68646.jpg"
+        },
+        {
+          "name": "정현창",
+          "number": "12",
+          "pos": "내야수",
+          "playerId": "55926",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55926.jpg"
+        },
+        {
+          "name": "김규성",
+          "number": "14",
+          "pos": "내야수",
+          "playerId": "66614",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66614.jpg"
+        },
+        {
+          "name": "변우혁",
+          "number": "29",
+          "pos": "내야수",
+          "playerId": "69727",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69727.jpg"
+        },
+        {
+          "name": "김선빈",
+          "number": "3",
+          "pos": "내야수",
+          "playerId": "78603",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/78603.jpg"
+        },
+        {
+          "name": "김도영",
+          "number": "5",
+          "pos": "내야수",
+          "playerId": "52605",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52605.jpg"
+        },
+        {
+          "name": "박상준",
+          "number": "50",
+          "pos": "내야수",
+          "playerId": "52634",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52634.jpg"
+        },
+        {
+          "name": "엄준현",
+          "number": "6",
+          "pos": "내야수",
+          "playerId": "55631",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55631.jpg"
+        },
+        {
+          "name": "박정우",
+          "number": "1",
+          "pos": "외야수",
+          "playerId": "67609",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67609.jpg"
+        },
+        {
+          "name": "박재현",
+          "number": "15",
+          "pos": "외야수",
+          "playerId": "55636",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55636.jpg"
+        },
+        {
+          "name": "카스트로",
+          "number": "26",
+          "pos": "외야수",
+          "playerId": "56626",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56626.jpg"
+        },
+        {
+          "name": "김호령",
+          "number": "27",
+          "pos": "외야수",
+          "playerId": "65653",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65653.jpg"
+        },
+        {
+          "name": "김민규",
+          "number": "37",
+          "pos": "외야수",
+          "playerId": "56637",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56637.jpg"
+        },
+        {
+          "name": "나성범",
+          "number": "47",
+          "pos": "외야수",
+          "playerId": "62947",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62947.jpg"
+        }
+      ]
+    },
+    {
+      "team": "두산",
+      "full": "두산 베어스",
+      "color": "#252e3b",
+      "code": "OB",
+      "logoUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblem_OB.png",
+      "players": [
+        {
+          "name": "박치국",
+          "number": "1",
+          "pos": "투수",
+          "playerId": "67266",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67266.jpg"
+        },
+        {
+          "name": "타카다",
+          "number": "12",
+          "pos": "투수",
+          "playerId": "56212",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56212.jpg"
+        },
+        {
+          "name": "김정우",
+          "number": "16",
+          "pos": "투수",
+          "playerId": "68830",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68830.jpg"
+        },
+        {
+          "name": "이병헌",
+          "number": "29",
+          "pos": "투수",
+          "playerId": "52204",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52204.jpg"
+        },
+        {
+          "name": "잭로그",
+          "number": "39",
+          "pos": "투수",
+          "playerId": "55239",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55239.jpg"
+        },
+        {
+          "name": "김동주",
+          "number": "4",
+          "pos": "투수",
+          "playerId": "51230",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51230.jpg"
+        },
+        {
+          "name": "이용찬",
+          "number": "45",
+          "pos": "투수",
+          "playerId": "77211",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/77211.jpg"
+        },
+        {
+          "name": "곽빈",
+          "number": "47",
+          "pos": "투수",
+          "playerId": "68220",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68220.jpg"
+        },
+        {
+          "name": "벤자민",
+          "number": "48",
+          "pos": "투수",
+          "playerId": "52043",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52043.jpg"
+        },
+        {
+          "name": "박신지",
+          "number": "49",
+          "pos": "투수",
+          "playerId": "68249",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68249.jpg"
+        },
+        {
+          "name": "이영하",
+          "number": "50",
+          "pos": "투수",
+          "playerId": "66291",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66291.jpg"
+        },
+        {
+          "name": "김택연",
+          "number": "63",
+          "pos": "투수",
+          "playerId": "54263",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54263.jpg"
+        },
+        {
+          "name": "최민석",
+          "number": "68",
+          "pos": "투수",
+          "playerId": "55268",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55268.jpg"
+        },
+        {
+          "name": "김한중",
+          "number": "95",
+          "pos": "투수",
+          "playerId": "55221",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55221.jpg"
+        },
+        {
+          "name": "김기연",
+          "number": "22",
+          "pos": "포수",
+          "playerId": "66112",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66112.jpg"
+        },
+        {
+          "name": "양의지",
+          "number": "25",
+          "pos": "포수",
+          "playerId": "76232",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/76232.jpg"
+        },
+        {
+          "name": "윤준호",
+          "number": "27",
+          "pos": "포수",
+          "playerId": "53296",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53296.jpg"
+        },
+        {
+          "name": "이유찬",
+          "number": "13",
+          "pos": "내야수",
+          "playerId": "67207",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67207.jpg"
+        },
+        {
+          "name": "강승호",
+          "number": "23",
+          "pos": "내야수",
+          "playerId": "63123",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63123.jpg"
+        },
+        {
+          "name": "세베리노",
+          "number": "36",
+          "pos": "내야수",
+          "playerId": "56236",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56236.jpg"
+        },
+        {
+          "name": "박지훈",
+          "number": "37",
+          "pos": "내야수",
+          "playerId": "50204",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50204.jpg"
+        },
+        {
+          "name": "박준순",
+          "number": "52",
+          "pos": "내야수",
+          "playerId": "55252",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55252.jpg"
+        },
+        {
+          "name": "안재석",
+          "number": "62",
+          "pos": "내야수",
+          "playerId": "51203",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51203.jpg"
+        },
+        {
+          "name": "박찬호",
+          "number": "7",
+          "pos": "내야수",
+          "playerId": "64646",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64646.jpg"
+        },
+        {
+          "name": "김민석",
+          "number": "2",
+          "pos": "외야수",
+          "playerId": "53554",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53554.jpg"
+        },
+        {
+          "name": "손아섭",
+          "number": "24",
+          "pos": "외야수",
+          "playerId": "77532",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/77532.jpg"
+        },
+        {
+          "name": "정수빈",
+          "number": "31",
+          "pos": "외야수",
+          "playerId": "79231",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79231.jpg"
+        },
+        {
+          "name": "김대한",
+          "number": "32",
+          "pos": "외야수",
+          "playerId": "69238",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69238.jpg"
+        },
+        {
+          "name": "홍성호",
+          "number": "34",
+          "pos": "외야수",
+          "playerId": "66233",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66233.jpg"
+        },
+        {
+          "name": "조수행",
+          "number": "51",
+          "pos": "외야수",
+          "playerId": "66209",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66209.jpg"
+        }
+      ]
+    },
+    {
+      "team": "한화",
+      "full": "한화 이글스",
+      "color": "#f06b24",
+      "code": "HH",
+      "logoUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblem_HH.png",
+      "players": [
+        {
+          "name": "에르난데스",
+          "number": "12",
+          "pos": "투수",
+          "playerId": "56712",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56712.jpg"
+        },
+        {
+          "name": "이상규",
+          "number": "18",
+          "pos": "투수",
+          "playerId": "65117",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65117.jpg"
+        },
+        {
+          "name": "왕옌청",
+          "number": "19",
+          "pos": "투수",
+          "playerId": "56719",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56719.jpg"
+        },
+        {
+          "name": "화이트",
+          "number": "24",
+          "pos": "투수",
+          "playerId": "56724",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56724.jpg"
+        },
+        {
+          "name": "이민우",
+          "number": "27",
+          "pos": "투수",
+          "playerId": "65616",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65616.jpg"
+        },
+        {
+          "name": "장유호",
+          "number": "28",
+          "pos": "투수",
+          "playerId": "69645",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69645.jpg"
+        },
+        {
+          "name": "김종수",
+          "number": "38",
+          "pos": "투수",
+          "playerId": "63765",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63765.jpg"
+        },
+        {
+          "name": "박재규",
+          "number": "39",
+          "pos": "투수",
+          "playerId": "53706",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53706.jpg"
+        },
+        {
+          "name": "강재민",
+          "number": "55",
+          "pos": "투수",
+          "playerId": "50705",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50705.jpg"
+        },
+        {
+          "name": "조동욱",
+          "number": "57",
+          "pos": "투수",
+          "playerId": "54768",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54768.jpg"
+        },
+        {
+          "name": "박상원",
+          "number": "58",
+          "pos": "투수",
+          "playerId": "67703",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67703.jpg"
+        },
+        {
+          "name": "박준영",
+          "number": "96",
+          "pos": "투수",
+          "playerId": "52731",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52731.jpg"
+        },
+        {
+          "name": "최재훈",
+          "number": "13",
+          "pos": "포수",
+          "playerId": "78288",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/78288.jpg"
+        },
+        {
+          "name": "장규현",
+          "number": "32",
+          "pos": "포수",
+          "playerId": "51762",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51762.jpg"
+        },
+        {
+          "name": "허인서",
+          "number": "59",
+          "pos": "포수",
+          "playerId": "52764",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52764.jpg"
+        },
+        {
+          "name": "정은원",
+          "number": "43",
+          "pos": "내야수",
+          "playerId": "68743",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68743.jpg"
+        },
+        {
+          "name": "이도윤",
+          "number": "5",
+          "pos": "내야수",
+          "playerId": "65703",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65703.jpg"
+        },
+        {
+          "name": "강백호",
+          "number": "50",
+          "pos": "내야수",
+          "playerId": "68050",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68050.jpg"
+        },
+        {
+          "name": "박정현",
+          "number": "63",
+          "pos": "내야수",
+          "playerId": "50709",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50709.jpg"
+        },
+        {
+          "name": "심우준",
+          "number": "7",
+          "pos": "내야수",
+          "playerId": "64006",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64006.jpg"
+        },
+        {
+          "name": "노시환",
+          "number": "8",
+          "pos": "내야수",
+          "playerId": "69737",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69737.jpg"
+        },
+        {
+          "name": "황영묵",
+          "number": "95",
+          "pos": "내야수",
+          "playerId": "54795",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54795.jpg"
+        },
+        {
+          "name": "김태연",
+          "number": "25",
+          "pos": "외야수",
+          "playerId": "66704",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66704.jpg"
+        },
+        {
+          "name": "페라자",
+          "number": "30",
+          "pos": "외야수",
+          "playerId": "54730",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54730.jpg"
+        },
+        {
+          "name": "한지윤",
+          "number": "36",
+          "pos": "외야수",
+          "playerId": "55767",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55767.jpg"
+        },
+        {
+          "name": "이원석",
+          "number": "37",
+          "pos": "외야수",
+          "playerId": "68700",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68700.jpg"
+        },
+        {
+          "name": "최인호",
+          "number": "41",
+          "pos": "외야수",
+          "playerId": "50707",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50707.jpg"
+        },
+        {
+          "name": "문현빈",
+          "number": "51",
+          "pos": "외야수",
+          "playerId": "53764",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53764.jpg"
+        },
+        {
+          "name": "오재원",
+          "number": "54",
+          "pos": "외야수",
+          "playerId": "56754",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56754.jpg"
+        },
+        {
+          "name": "이도훈",
+          "number": "60",
+          "pos": "외야수",
+          "playerId": "56708",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56708.jpg"
+        }
+      ]
+    },
+    {
+      "team": "NC",
+      "full": "NC 다이노스",
+      "color": "#315288",
+      "code": "NC",
+      "logoUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblem_NC.png",
+      "players": [
+        {
+          "name": "토다",
+          "number": "11",
+          "pos": "투수",
+          "playerId": "56911",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56911.jpg"
+        },
+        {
+          "name": "김준원",
+          "number": "15",
+          "pos": "투수",
+          "playerId": "54910",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54910.jpg"
+        },
+        {
+          "name": "임지민",
+          "number": "19",
+          "pos": "투수",
+          "playerId": "52902",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52902.jpg"
+        },
+        {
+          "name": "하준영",
+          "number": "29",
+          "pos": "투수",
+          "playerId": "68639",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68639.jpg"
+        },
+        {
+          "name": "라일리",
+          "number": "3",
+          "pos": "투수",
+          "playerId": "55903",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55903.jpg"
+        },
+        {
+          "name": "류진욱",
+          "number": "41",
+          "pos": "투수",
+          "playerId": "65949",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65949.jpg"
+        },
+        {
+          "name": "신영우",
+          "number": "43",
+          "pos": "투수",
+          "playerId": "53919",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53919.jpg"
+        },
+        {
+          "name": "송명기",
+          "number": "45",
+          "pos": "투수",
+          "playerId": "69962",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69962.jpg"
+        },
+        {
+          "name": "손주환",
+          "number": "46",
+          "pos": "투수",
+          "playerId": "54904",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54904.jpg"
+        },
+        {
+          "name": "김진호",
+          "number": "54",
+          "pos": "투수",
+          "playerId": "67954",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67954.jpg"
+        },
+        {
+          "name": "전사민",
+          "number": "57",
+          "pos": "투수",
+          "playerId": "69969",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69969.jpg"
+        },
+        {
+          "name": "구창모",
+          "number": "59",
+          "pos": "투수",
+          "playerId": "65933",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65933.jpg"
+        },
+        {
+          "name": "테일러",
+          "number": "66",
+          "pos": "투수",
+          "playerId": "56966",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56966.jpg"
+        },
+        {
+          "name": "김태훈",
+          "number": "69",
+          "pos": "투수",
+          "playerId": "55995",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55995.jpg"
+        },
+        {
+          "name": "안중열",
+          "number": "22",
+          "pos": "포수",
+          "playerId": "64022",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64022.jpg"
+        },
+        {
+          "name": "김형준",
+          "number": "25",
+          "pos": "포수",
+          "playerId": "68912",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68912.jpg"
+        },
+        {
+          "name": "김한별",
+          "number": "13",
+          "pos": "내야수",
+          "playerId": "50902",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50902.jpg"
+        },
+        {
+          "name": "최정원",
+          "number": "14",
+          "pos": "내야수",
+          "playerId": "69992",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69992.jpg"
+        },
+        {
+          "name": "도태훈",
+          "number": "16",
+          "pos": "내야수",
+          "playerId": "66965",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66965.jpg"
+        },
+        {
+          "name": "박민우",
+          "number": "2",
+          "pos": "내야수",
+          "playerId": "62907",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62907.jpg"
+        },
+        {
+          "name": "한재환",
+          "number": "35",
+          "pos": "내야수",
+          "playerId": "50903",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50903.jpg"
+        },
+        {
+          "name": "김휘집",
+          "number": "44",
+          "pos": "내야수",
+          "playerId": "51344",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51344.jpg"
+        },
+        {
+          "name": "블레인",
+          "number": "50",
+          "pos": "내야수",
+          "playerId": "56950",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56950.jpg"
+        },
+        {
+          "name": "김주원",
+          "number": "7",
+          "pos": "내야수",
+          "playerId": "51907",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51907.jpg"
+        },
+        {
+          "name": "천재환",
+          "number": "23",
+          "pos": "외야수",
+          "playerId": "67905",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67905.jpg"
+        },
+        {
+          "name": "권희동",
+          "number": "36",
+          "pos": "외야수",
+          "playerId": "63963",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63963.jpg"
+        },
+        {
+          "name": "박건우",
+          "number": "37",
+          "pos": "외야수",
+          "playerId": "79215",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79215.jpg"
+        },
+        {
+          "name": "고준휘",
+          "number": "49",
+          "pos": "외야수",
+          "playerId": "56949",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56949.jpg"
+        },
+        {
+          "name": "박시원",
+          "number": "53",
+          "pos": "외야수",
+          "playerId": "50996",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50996.jpg"
+        },
+        {
+          "name": "이우성",
+          "number": "55",
+          "pos": "외야수",
+          "playerId": "63260",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/63260.jpg"
+        }
+      ]
+    },
+    {
+      "team": "롯데",
+      "full": "롯데 자이언츠",
+      "color": "#17356b",
+      "code": "LT",
+      "logoUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblem_LT.png",
+      "players": [
+        {
+          "name": "김진욱",
+          "number": "15",
+          "pos": "투수",
+          "playerId": "51516",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51516.jpg"
+        },
+        {
+          "name": "현도훈",
+          "number": "17",
+          "pos": "투수",
+          "playerId": "68260",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68260.jpg"
+        },
+        {
+          "name": "김강현",
+          "number": "19",
+          "pos": "투수",
+          "playerId": "65522",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65522.jpg"
+        },
+        {
+          "name": "로드리게스",
+          "number": "31",
+          "pos": "투수",
+          "playerId": "56531",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56531.jpg"
+        },
+        {
+          "name": "김원중",
+          "number": "34",
+          "pos": "투수",
+          "playerId": "62528",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62528.jpg"
+        },
+        {
+          "name": "이민석",
+          "number": "37",
+          "pos": "투수",
+          "playerId": "52530",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52530.jpg"
+        },
+        {
+          "name": "이이무라",
+          "number": "39",
+          "pos": "투수",
+          "playerId": "56503",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56503.jpg"
+        },
+        {
+          "name": "나균안",
+          "number": "43",
+          "pos": "투수",
+          "playerId": "67539",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67539.jpg"
+        },
+        {
+          "name": "이진하",
+          "number": "45",
+          "pos": "투수",
+          "playerId": "53562",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53562.jpg"
+        },
+        {
+          "name": "김기준",
+          "number": "47",
+          "pos": "투수",
+          "playerId": "53540",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53540.jpg"
+        },
+        {
+          "name": "이준서",
+          "number": "54",
+          "pos": "투수",
+          "playerId": "56554",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56554.jpg"
+        },
+        {
+          "name": "최준용",
+          "number": "56",
+          "pos": "투수",
+          "playerId": "50556",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50556.jpg"
+        },
+        {
+          "name": "손성빈",
+          "number": "28",
+          "pos": "포수",
+          "playerId": "51528",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51528.jpg"
+        },
+        {
+          "name": "박건우",
+          "number": "69",
+          "pos": "포수",
+          "playerId": "55509",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55509.jpg"
+        },
+        {
+          "name": "전민재",
+          "number": "13",
+          "pos": "내야수",
+          "playerId": "68205",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68205.jpg"
+        },
+        {
+          "name": "고승민",
+          "number": "2",
+          "pos": "내야수",
+          "playerId": "69517",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69517.jpg"
+        },
+        {
+          "name": "한동희",
+          "number": "25",
+          "pos": "내야수",
+          "playerId": "68525",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68525.jpg"
+        },
+        {
+          "name": "정대선",
+          "number": "4",
+          "pos": "내야수",
+          "playerId": "53568",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53568.jpg"
+        },
+        {
+          "name": "김세민",
+          "number": "5",
+          "pos": "내야수",
+          "playerId": "52514",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52514.jpg"
+        },
+        {
+          "name": "노진혁",
+          "number": "52",
+          "pos": "내야수",
+          "playerId": "62931",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62931.jpg"
+        },
+        {
+          "name": "박승욱",
+          "number": "53",
+          "pos": "내야수",
+          "playerId": "62802",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62802.jpg"
+        },
+        {
+          "name": "한태양",
+          "number": "6",
+          "pos": "내야수",
+          "playerId": "52568",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52568.jpg"
+        },
+        {
+          "name": "박찬형",
+          "number": "60",
+          "pos": "내야수",
+          "playerId": "55530",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55530.jpg"
+        },
+        {
+          "name": "황성빈",
+          "number": "0",
+          "pos": "외야수",
+          "playerId": "50500",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50500.jpg"
+        },
+        {
+          "name": "레이예스",
+          "number": "29",
+          "pos": "외야수",
+          "playerId": "54529",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54529.jpg"
+        },
+        {
+          "name": "신윤후",
+          "number": "3",
+          "pos": "외야수",
+          "playerId": "69508",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69508.jpg"
+        },
+        {
+          "name": "손호영",
+          "number": "33",
+          "pos": "외야수",
+          "playerId": "50150",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50150.jpg"
+        },
+        {
+          "name": "김동혁",
+          "number": "50",
+          "pos": "외야수",
+          "playerId": "52504",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52504.jpg"
+        },
+        {
+          "name": "조민영",
+          "number": "68",
+          "pos": "외야수",
+          "playerId": "55534",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55534.jpg"
+        }
+      ]
+    },
+    {
+      "team": "SSG",
+      "full": "SSG 랜더스",
+      "color": "#d9212d",
+      "code": "SK",
+      "logoUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblem_SK.png",
+      "players": [
+        {
+          "name": "김민",
+          "number": "1",
+          "pos": "투수",
+          "playerId": "68043",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68043.jpg"
+        },
+        {
+          "name": "이건욱",
+          "number": "16",
+          "pos": "투수",
+          "playerId": "64861",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64861.jpg"
+        },
+        {
+          "name": "조병현",
+          "number": "19",
+          "pos": "투수",
+          "playerId": "51897",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51897.jpg"
+        },
+        {
+          "name": "서진용",
+          "number": "22",
+          "pos": "투수",
+          "playerId": "61895",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/61895.jpg"
+        },
+        {
+          "name": "전영준",
+          "number": "28",
+          "pos": "투수",
+          "playerId": "52809",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52809.jpg"
+        },
+        {
+          "name": "최민준",
+          "number": "30",
+          "pos": "투수",
+          "playerId": "68856",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68856.jpg"
+        },
+        {
+          "name": "아빌라",
+          "number": "33",
+          "pos": "투수",
+          "playerId": "56801",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56801.jpg"
+        },
+        {
+          "name": "한두솔",
+          "number": "34",
+          "pos": "투수",
+          "playerId": "68092",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68092.jpg"
+        },
+        {
+          "name": "노경은",
+          "number": "38",
+          "pos": "투수",
+          "playerId": "73211",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/73211.jpg"
+        },
+        {
+          "name": "김민준",
+          "number": "40",
+          "pos": "투수",
+          "playerId": "53893",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53893.jpg"
+        },
+        {
+          "name": "문승원",
+          "number": "42",
+          "pos": "투수",
+          "playerId": "62869",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62869.jpg"
+        },
+        {
+          "name": "해치",
+          "number": "55",
+          "pos": "투수",
+          "playerId": "56855",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56855.jpg"
+        },
+        {
+          "name": "박시후",
+          "number": "57",
+          "pos": "투수",
+          "playerId": "50812",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50812.jpg"
+        },
+        {
+          "name": "이로운",
+          "number": "92",
+          "pos": "투수",
+          "playerId": "53892",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53892.jpg"
+        },
+        {
+          "name": "조형우",
+          "number": "20",
+          "pos": "포수",
+          "playerId": "51865",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51865.jpg"
+        },
+        {
+          "name": "이지영",
+          "number": "56",
+          "pos": "포수",
+          "playerId": "79456",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79456.jpg"
+        },
+        {
+          "name": "고명준",
+          "number": "18",
+          "pos": "내야수",
+          "playerId": "51868",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/51868.jpg"
+        },
+        {
+          "name": "박성한",
+          "number": "2",
+          "pos": "내야수",
+          "playerId": "67893",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67893.jpg"
+        },
+        {
+          "name": "정준재",
+          "number": "3",
+          "pos": "내야수",
+          "playerId": "54812",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54812.jpg"
+        },
+        {
+          "name": "전의산",
+          "number": "47",
+          "pos": "내야수",
+          "playerId": "50820",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50820.jpg"
+        },
+        {
+          "name": "김민준",
+          "number": "5",
+          "pos": "내야수",
+          "playerId": "53893",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53893.jpg"
+        },
+        {
+          "name": "홍대인",
+          "number": "97",
+          "pos": "내야수",
+          "playerId": "55897",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55897.jpg"
+        },
+        {
+          "name": "채현우",
+          "number": "15",
+          "pos": "외야수",
+          "playerId": "69804",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69804.jpg"
+        },
+        {
+          "name": "김성욱",
+          "number": "31",
+          "pos": "외야수",
+          "playerId": "62934",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/62934.jpg"
+        },
+        {
+          "name": "김재환",
+          "number": "32",
+          "pos": "외야수",
+          "playerId": "78224",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/78224.jpg"
+        },
+        {
+          "name": "오태곤",
+          "number": "37",
+          "pos": "외야수",
+          "playerId": "60558",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/60558.jpg"
+        },
+        {
+          "name": "최지훈",
+          "number": "54",
+          "pos": "외야수",
+          "playerId": "50854",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/50854.jpg"
+        },
+        {
+          "name": "임근우",
+          "number": "63",
+          "pos": "외야수",
+          "playerId": "52807",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52807.jpg"
+        },
+        {
+          "name": "최준우",
+          "number": "7",
+          "pos": "외야수",
+          "playerId": "68868",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68868.jpg"
+        }
+      ]
+    },
+    {
+      "team": "키움",
+      "full": "키움 히어로즈",
+      "color": "#820024",
+      "code": "WO",
+      "logoUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/emblem/regular/2026/emblem_WO.png",
+      "players": [
+        {
+          "name": "정현우",
+          "number": "13",
+          "pos": "투수",
+          "playerId": "55313",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55313.jpg"
+        },
+        {
+          "name": "박준현",
+          "number": "18",
+          "pos": "투수",
+          "playerId": "56318",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56318.jpg"
+        },
+        {
+          "name": "조영건",
+          "number": "20",
+          "pos": "투수",
+          "playerId": "69360",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69360.jpg"
+        },
+        {
+          "name": "박지성",
+          "number": "37",
+          "pos": "투수",
+          "playerId": "56337",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56337.jpg"
+        },
+        {
+          "name": "안우진",
+          "number": "41",
+          "pos": "투수",
+          "playerId": "68341",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68341.jpg"
+        },
+        {
+          "name": "정다훈",
+          "number": "45",
+          "pos": "투수",
+          "playerId": "56345",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56345.jpg"
+        },
+        {
+          "name": "원종현",
+          "number": "46",
+          "pos": "투수",
+          "playerId": "76118",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/76118.jpg"
+        },
+        {
+          "name": "유토",
+          "number": "48",
+          "pos": "투수",
+          "playerId": "56348",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56348.jpg"
+        },
+        {
+          "name": "김선기",
+          "number": "49",
+          "pos": "투수",
+          "playerId": "66018",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/66018.jpg"
+        },
+        {
+          "name": "하영민",
+          "number": "50",
+          "pos": "투수",
+          "playerId": "64350",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64350.jpg"
+        },
+        {
+          "name": "알칸타라",
+          "number": "54",
+          "pos": "투수",
+          "playerId": "69045",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/69045.jpg"
+        },
+        {
+          "name": "김성민",
+          "number": "8",
+          "pos": "투수",
+          "playerId": "67828",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/67828.jpg"
+        },
+        {
+          "name": "박정훈",
+          "number": "94",
+          "pos": "투수",
+          "playerId": "55394",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55394.jpg"
+        },
+        {
+          "name": "김건희",
+          "number": "12",
+          "pos": "포수",
+          "playerId": "53312",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53312.jpg"
+        },
+        {
+          "name": "김동헌",
+          "number": "44",
+          "pos": "포수",
+          "playerId": "53344",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/53344.jpg"
+        },
+        {
+          "name": "권혁빈",
+          "number": "00",
+          "pos": "내야수",
+          "playerId": "55371",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55371.jpg"
+        },
+        {
+          "name": "김웅빈",
+          "number": "10",
+          "pos": "내야수",
+          "playerId": "65898",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/65898.jpg"
+        },
+        {
+          "name": "서건창",
+          "number": "14",
+          "pos": "내야수",
+          "playerId": "78168",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/78168.jpg"
+        },
+        {
+          "name": "히우라",
+          "number": "22",
+          "pos": "내야수",
+          "playerId": "56305",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56305.jpg"
+        },
+        {
+          "name": "데이비슨",
+          "number": "34",
+          "pos": "내야수",
+          "playerId": "54944",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54944.jpg"
+        },
+        {
+          "name": "최재영",
+          "number": "38",
+          "pos": "내야수",
+          "playerId": "56338",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/56338.jpg"
+        },
+        {
+          "name": "최주환",
+          "number": "53",
+          "pos": "내야수",
+          "playerId": "76267",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/76267.jpg"
+        },
+        {
+          "name": "안치홍",
+          "number": "9",
+          "pos": "내야수",
+          "playerId": "79608",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/79608.jpg"
+        },
+        {
+          "name": "여동욱",
+          "number": "93",
+          "pos": "내야수",
+          "playerId": "55393",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/55393.jpg"
+        },
+        {
+          "name": "임병욱",
+          "number": "17",
+          "pos": "외야수",
+          "playerId": "64346",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64346.jpg"
+        },
+        {
+          "name": "추재현",
+          "number": "27",
+          "pos": "외야수",
+          "playerId": "68362",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/68362.jpg"
+        },
+        {
+          "name": "임지열",
+          "number": "29",
+          "pos": "외야수",
+          "playerId": "64340",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/64340.jpg"
+        },
+        {
+          "name": "박찬혁",
+          "number": "43",
+          "pos": "외야수",
+          "playerId": "52348",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/52348.jpg"
+        },
+        {
+          "name": "박채울",
+          "number": "72",
+          "pos": "외야수",
+          "playerId": "54303",
+          "imageUrl": "https://6ptotvmi5753.edge.naverncp.com/KBO_IMAGE/person/middle/2026/54303.jpg"
+        }
+      ]
+    }
+  ]
+}
