@@ -29,9 +29,34 @@ async function enrich(club,player){
     return {...player,playerId:id,imageUrl:id?`${CDN}/person/middle/2026/${id}.jpg`:null};
   }catch{return {...player,playerId:null,imageUrl:null}}
 }
+
+const number=value=>Number(String(value||"0").replace(/[^0-9.-]/g,""))||0;
+const innings=value=>{const text=String(value||"0").trim();const [whole,fraction]=text.split(/\s+/);let result=number(whole);if(fraction?.includes("/")){const [a,b]=fraction.split("/").map(number);result+=b?a/b:0}return result};
+async function dailyHistory(player){
+  if(!player.playerId)return [];
+  try{
+    const pitcher=player.pos==="투수";
+    const kind=pitcher?"Pitcher":"Hitter";
+    const html=await fetchText(`${BASE}/Record/Player/${kind}Detail/Daily.aspx?playerId=${player.playerId}`);
+    const rows=[...html.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map(match=>[...match[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/g)].map(cell=>clean(cell[1]))).filter(cells=>/^\d{2}\.\d{2}$/.test(cells[0]||""));
+    return rows.map(cells=>{
+      let rawScore=0;
+      if(pitcher){
+        const result=cells[3]||"";
+        rawScore=innings(cells[6])+number(cells[11])*.5+(result.includes("승")?3:0)+(result.includes("세")?2:0)+(result.includes("홀")?1.5:0)-number(cells[7])*.3-number(cells[9])*.5-number(cells[13])*2;
+      }else{
+        rawScore=number(cells[7])+number(cells[8])+number(cells[9])*2+number(cells[10])*4+number(cells[14])*.5+number(cells[12])+number(cells[11])*.5+number(cells[6])*.5-number(cells[16])*.3-number(cells[17])*.5;
+      }
+      return {date:`2026-${cells[0].replace(".","-")}`,opponent:cells[1],rawScore:+rawScore.toFixed(2),performanceScore:+Math.max(-100,Math.min(100,rawScore*10)).toFixed(1)};
+    });
+  }catch{return []}
+}
 const queue=clubs.flatMap(club=>club.players.map(player=>({club,player}))); let cursor=0;
 async function worker(){while(cursor<queue.length){const job=queue[cursor++];const index=job.club.players.indexOf(job.player);job.club.players[index]=await enrich(job.club,job.player)}}
 await Promise.all(Array.from({length:12},worker));
+const historyQueue=clubs.flatMap(club=>club.players);cursor=0;
+async function historyWorker(){while(cursor<historyQueue.length){const player=historyQueue[cursor++];player.gameLogs=await dailyHistory(player)}}
+await Promise.all(Array.from({length:10},historyWorker));
 await mkdir("app/data",{recursive:true});
 await writeFile("app/data/kbo-roster.json",JSON.stringify({updatedAt:new Date().toISOString(),source:`${BASE}/Player/RegisterAll.aspx`,clubs},null,2),"utf8");
 console.log(`${clubs.length} clubs, ${clubs.reduce((n,c)=>n+c.players.length,0)} active roster players synced`);
