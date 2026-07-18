@@ -1,19 +1,31 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 
 type Player = { id: number; name: string; team: string; pos: string; price: number; change: number; volume: number; season: number; demand: number; three: number; color: string; stat: string };
 type Holding = { playerId: number; quantity: number; average: number };
 type View = "홈" | "선수마켓" | "포트폴리오" | "랭킹" | "관리자";
 
-const initialPlayers: Player[] = [
-  { id: 1, name: "김도영", team: "KIA", pos: "내야수", price: 25350, change: 4.8, volume: 18420, season: 72, demand: 35, three: 61, color: "#e32b35", stat: "AVG .347 · 22 HR · 29 SB" },
-  { id: 2, name: "류현진", team: "한화", pos: "투수", price: 18420, change: 2.3, volume: 12850, season: 61, demand: 42, three: 76, color: "#f06b24", stat: "ERA 2.94 · 91 K · 9 W" },
-  { id: 3, name: "문동주", team: "한화", pos: "투수", price: 12100, change: -1.8, volume: 9890, season: 38, demand: -12, three: 52, color: "#f06b24", stat: "ERA 3.71 · 84 K · 7 W" },
-  { id: 4, name: "구자욱", team: "삼성", pos: "외야수", price: 16880, change: 6.2, volume: 15310, season: 81, demand: 58, three: 67, color: "#1965b3", stat: "AVG .331 · 18 HR · 74 RBI" },
-  { id: 5, name: "김택연", team: "두산", pos: "투수", price: 6840, change: 8.6, volume: 22140, season: 78, demand: 66, three: 24, color: "#252e3b", stat: "ERA 1.98 · 22 SV · 53 K" },
-  { id: 6, name: "윤도현", team: "KIA", pos: "내야수", price: 1780, change: 12.4, volume: 7300, season: 65, demand: 73, three: 18, color: "#e32b35", stat: "AVG .302 · 6 HR · 11 SB" },
-];
+const teamSeeds = [
+  { team:"KIA", full:"KIA 타이거즈", color:"#e32b35", players:[["김도영","내야수"],["나성범","외야수"],["최형우","외야수"],["양현종","투수"],["정해영","투수"],["한준수","포수"],["윤도현","내야수"],["이우성","외야수"],["김선빈","내야수"],["곽도규","투수"]] },
+  { team:"삼성", full:"삼성 라이온즈", color:"#1965b3", players:[["구자욱","외야수"],["원태인","투수"],["김영웅","내야수"],["강민호","포수"],["이재현","내야수"],["김지찬","외야수"],["박병호","내야수"],["이승현","투수"],["최지광","투수"],["류지혁","내야수"]] },
+  { team:"LG", full:"LG 트윈스", color:"#b51f39", players:[["오스틴","내야수"],["홍창기","외야수"],["문보경","내야수"],["박동원","포수"],["김현수","외야수"],["임찬규","투수"],["손주영","투수"],["유영찬","투수"],["박해민","외야수"],["신민재","내야수"]] },
+  { team:"두산", full:"두산 베어스", color:"#252e3b", players:[["양의지","포수"],["김택연","투수"],["정수빈","외야수"],["곽빈","투수"],["강승호","내야수"],["김재환","외야수"],["양석환","내야수"],["이유찬","내야수"],["최승용","투수"],["조수행","외야수"]] },
+  { team:"KT", full:"KT 위즈", color:"#222222", players:[["강백호","포수"],["고영표","투수"],["소형준","투수"],["박영현","투수"],["김민혁","외야수"],["허경민","내야수"],["배정대","외야수"],["장성우","포수"],["문상철","내야수"],["오원석","투수"]] },
+  { team:"SSG", full:"SSG 랜더스", color:"#d9212d", players:[["최정","내야수"],["김광현","투수"],["에레디아","외야수"],["박성한","내야수"],["조병현","투수"],["고명준","내야수"],["한유섬","외야수"],["최지훈","외야수"],["이지영","포수"],["문승원","투수"]] },
+  { team:"롯데", full:"롯데 자이언츠", color:"#17356b", players:[["윤동희","외야수"],["김원중","투수"],["전준우","외야수"],["고승민","내야수"],["나승엽","내야수"],["박세웅","투수"],["김진욱","투수"],["유강남","포수"],["황성빈","외야수"],["손호영","내야수"]] },
+  { team:"한화", full:"한화 이글스", color:"#f06b24", players:[["노시환","내야수"],["류현진","투수"],["문동주","투수"],["채은성","내야수"],["김서현","투수"],["황영묵","내야수"],["이도윤","내야수"],["최재훈","포수"],["안치홍","내야수"],["김태연","외야수"]] },
+  { team:"NC", full:"NC 다이노스", color:"#315288", players:[["박건우","외야수"],["데이비슨","내야수"],["김주원","내야수"],["박민우","내야수"],["김형준","포수"],["신민혁","투수"],["이용찬","투수"],["권희동","외야수"],["서호철","내야수"],["김재열","투수"]] },
+  { team:"키움", full:"키움 히어로즈", color:"#820024", players:[["송성문","내야수"],["최주환","내야수"],["이주형","외야수"],["김건희","포수"],["김윤하","투수"],["하영민","투수"],["김동헌","포수"],["장재영","외야수"],["이용규","외야수"],["주승우","투수"]] },
+] as const;
+
+const changePattern=[4.8,-1.7,2.6,0.9,-3.2,6.1,-0.6,3.4,-2.1,1.3];
+const initialPlayers: Player[] = teamSeeds.flatMap((club,ti)=>club.players.map(([name,pos],pi)=>{
+  const id=ti*10+pi+1, star=10-pi;
+  return { id,name,team:club.team,pos,price:Math.round(1600+star*1650+ti*190),change:+(changePattern[(pi+ti)%10]+(ti%3)*.2).toFixed(1),volume:3200+star*1370+ti*311,season:28+star*5+(ti%4)*3,demand:-12+star*7-(ti%3)*2,three:24+star*6-(ti%4)*2,color:club.color,stat:pos==="투수"?`ERA ${(2.15+pi*.21).toFixed(2)} · ${38+star*7} K`:`AVG .${238+star*8} · ${2+star*2} HR`};
+}));
+
+const teams=teamSeeds.map(t=>t.team);
 
 const fmt = (n: number) => Math.round(n).toLocaleString("ko-KR") + "P";
 const score = (p: Player) => p.season * .4 + p.demand * .4 + p.three * .2;
@@ -79,7 +91,23 @@ function Home({players,total,balance,holdingsValue,onPlayer,onMarket}:{players:P
 
 function Signal({title,badge,p,onPlayer}:{title:string;badge:string;p:Player;onPlayer:(p:Player)=>void}) { return <button className="signal" onClick={()=>onPlayer(p)}><div><span className="pill">{badge}</span><small>{title}</small></div><PlayerMark p={p}/><h3>{p.name}</h3><p>{p.team} · {p.pos}</p><b>{fmt(p.price)}</b><em className={p.change>=0?"up":"down"}>{p.change>0?"+":""}{p.change}%</em><div className="mini-bars">{[32,48,42,61,55,72,86,78,92,88].map((h,i)=><i key={i} style={{height:h+"%"}}/>)}</div></button> }
 
-function Market({players,query,setQuery,filter,setFilter,onPlayer,onTrade}:{players:Player[];query:string;setQuery:(s:string)=>void;filter:string;setFilter:(s:string)=>void;onPlayer:(p:Player)=>void;onTrade:(t:"매수"|"매도",p:Player)=>void}) { return <section className="page"><p className="eyebrow">PLAYER EXCHANGE</p><div className="title"><div><h1>선수 마켓</h1><p>기록과 수급을 비교해 다음 상승 선수를 찾아보세요.</p></div><label className="search">⌕<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="선수명 또는 팀 검색"/></label></div><div className="filters">{["전체","내야수","외야수","투수","KIA","한화","삼성"].map(f=><button className={filter===f?"active":""} onClick={()=>setFilter(f)} key={f}>{f}</button>)}</div><div className="table"><div className="tr th"><span>선수</span><span>시즌 기록</span><span>현재가</span><span>등락률</span><span>거래량</span><span>종합점수</span><span/></div>{players.map(p=><div className="tr" key={p.id}><button className="identity" onClick={()=>onPlayer(p)}><PlayerMark p={p}/><span><b>{p.name}</b><small>{p.team} · {p.pos}</small></span></button><span className="muted">{p.stat}</span><b>{fmt(p.price)}</b><b className={p.change>=0?"up":"down"}>{p.change>0?"+":""}{p.change}%</b><span>{p.volume.toLocaleString()}주</span><span className="score">{score(p).toFixed(1)}</span><span className="actions"><button onClick={()=>onTrade("매수",p)}>매수</button><button onClick={()=>onTrade("매도",p)}>매도</button></span></div>)}</div></section> }
+function Market({players,query,setQuery,filter,setFilter,onPlayer,onTrade}:{players:Player[];query:string;setQuery:(s:string)=>void;filter:string;setFilter:(s:string)=>void;onPlayer:(p:Player)=>void;onTrade:(t:"매수"|"매도",p:Player)=>void}) {
+  const club=teamSeeds.find(t=>t.team===filter);
+  const average=players.length?players.reduce((sum,p)=>sum+p.change,0)/players.length:0;
+  return <section className="page market-page">
+    <p className="eyebrow">PLAYER EXCHANGE · 100 PLAYERS</p>
+    <div className="title"><div><h1>선수 마켓</h1><p>KBO 10개 구단 대표 선수의 오늘 시세를 비교해보세요.</p></div><label className="search">⌕<input value={query} onChange={e=>setQuery(e.target.value)} placeholder="선수명 또는 팀 검색"/></label></div>
+    <div className="filter-label">구단 선택</div>
+    <div className="team-filters"><button className={filter==="전체"?"active":""} onClick={()=>setFilter("전체")}>전체 구단</button>{teamSeeds.map(t=><button style={{"--team":t.color} as React.CSSProperties} className={filter===t.team?"active":""} onClick={()=>setFilter(t.team)} key={t.team}><i/>{t.team}<small>10명</small></button>)}</div>
+    <div className="filters position-filters">{["전체","내야수","외야수","포수","투수"].map(f=><button className={filter===f?"active":""} onClick={()=>setFilter(f)} key={f}>{f}</button>)}</div>
+    {club&&<div className="team-board" style={{"--team":club.color} as React.CSSProperties}>
+      <div className="team-board-head"><div><span className="team-emblem">{club.team.slice(0,2)}</span><span><small>오늘의 구단 시세</small><h2>{club.full}</h2></span></div><div><small>선수 10명 평균 등락</small><b className={average>=0?"up":"down"}>{average>0?"+":""}{average.toFixed(2)}%</b></div></div>
+      <div className="daily-grid">{players.map(p=><button onClick={()=>onPlayer(p)} key={p.id}><span>{p.name}<small>{p.pos}</small></span><b className={p.change>=0?"up":"down"}>{p.change>0?"▲":"▼"} {Math.abs(p.change).toFixed(1)}%</b></button>)}</div>
+    </div>}
+    <div className="market-count"><b>{club?club.full:filter==="전체"?"KBO 전체":"선택 포지션"}</b><span>{players.length}개 종목</span><small>등락률은 가상 가격 엔진의 당일 변동치입니다.</small></div>
+    <div className="table"><div className="tr th"><span>선수</span><span>시즌 기록</span><span>현재가</span><span>오늘 등락률</span><span>거래량</span><span>종합점수</span><span/></div>{players.map(p=><div className="tr" key={p.id}><button className="identity" onClick={()=>onPlayer(p)}><PlayerMark p={p}/><span><b>{p.name}</b><small>{p.team} · {p.pos}</small></span></button><span className="muted">{p.stat}</span><b>{fmt(p.price)}</b><b className={p.change>=0?"up":"down"}>{p.change>0?"+":""}{p.change.toFixed(1)}%</b><span>{p.volume.toLocaleString()}주</span><span className="score">{score(p).toFixed(1)}</span><span className="actions"><button onClick={()=>onTrade("매수",p)}>매수</button><button onClick={()=>onTrade("매도",p)}>매도</button></span></div>)}</div>
+  </section>
+}
 
 function PlayerDetail({player,onBack,onTrade}:{player:Player;onBack:()=>void;onTrade:(t:"매수"|"매도")=>void}) { const c=score(player); return <section className="page detail"><button className="back" onClick={onBack}>← 선수 마켓</button><div className="detail-head"><PlayerMark p={player}/><div><p>{player.team} · {player.pos}</p><h1>{player.name} <small>#5</small></h1><span>{player.stat}</span></div><div className="quote"><small>현재가</small><b>{fmt(player.price)}</b><em className={player.change>=0?"up":"down"}>{player.change>0?"▲":"▼"} {Math.abs(player.change)}%</em></div><button className="buy" onClick={()=>onTrade("매수")}>매수</button><button className="sell" onClick={()=>onTrade("매도")}>매도</button></div><div className="detail-grid"><div className="chart-card"><div className="title"><div><small>PRICE HISTORY</small><h2>가격 흐름</h2></div><div className="filters compact"><button>1일</button><button className="active">1주</button><button>1개월</button><button>시즌</button></div></div><div className="big-chart">{[41,44,39,51,47,58,62,57,70,66,73,82,79,90,86,94].map((h,i)=><i key={i} style={{height:h+"%"}}/>)}</div><div className="chart-axis"><span>7/09</span><span>7/11</span><span>7/13</span><span>오늘</span></div></div><div className="why"><p className="eyebrow">WHY THIS PRICE?</p><h2>가격은 왜 움직였나요?</h2><p>세 가지 신호를 40·40·20으로 합산합니다.</p><Score label="시즌 경기력" value={player.season} weight="40%"/><Score label="시장 수급" value={player.demand} weight="40%"/><Score label="최근 3년" value={player.three} weight="20%"/><div className="composite"><span>최종 종합점수</span><b>{c>0?"+":""}{c.toFixed(1)}</b></div></div></div><div className="metrics"><div><small>거래량</small><b>{player.volume.toLocaleString()}주</b></div><div><small>매수 비중</small><b>68%</b></div><div><small>발행량</small><b>500,000주</b></div><div><small>시장 평가</small><b className="up">상승 우위</b></div></div></section> }
 function Score({label,value,weight}:{label:string;value:number;weight:string}) { return <div className="score-row"><div><b>{label}</b><small>가중치 {weight}</small></div><span><i style={{width:Math.abs(value)+"%"}} className={value>=0?"positive":"negative"}/></span><b className={value>=0?"up":"down"}>{value>0?"+":""}{value}</b></div> }
