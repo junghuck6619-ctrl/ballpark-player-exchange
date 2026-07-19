@@ -15,6 +15,6 @@ async function fetchDay(date:string){
 
 export async function GET(){
   const now=new Date();
-  const dates=[-1,0,1].map(offset=>dateKey(new Date(now.getTime()+offset*86400000)));
+  const dates=[-3,-2,-1,0,1,2,3].map(offset=>dateKey(new Date(now.getTime()+offset*86400000)));
   try{return NextResponse.json({updatedAt:new Date().toISOString(),dates,games:(await Promise.all(dates.map(fetchDay))).flat()},{headers:{"Cache-Control":"public, s-maxage=60, stale-while-revalidate=120"}})}catch{return NextResponse.json({updatedAt:new Date().toISOString(),dates,games:[],error:"schedule_unavailable"},{status:200})}
 }
