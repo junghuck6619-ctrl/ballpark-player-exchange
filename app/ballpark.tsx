@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import rosterData from "./data/kbo-roster.json";
+import { createSupabaseBrowserClient } from "../lib/supabase/browser";
 
 type PlayerStatus="ACTIVE"|"HALTED"|"DELISTED";
 type GameLog={date:string;opponent:string;rawScore:number;performanceScore:number;sampleSize?:number;reliability?:number;groupAverage?:number};
 type Weights={season:number;demand:number;three:number};
 type SettlementSettings={amplification:number;neutralZone:number;maxIncreaseRate:number;maxDecreaseRate:number;maximumFinalRate:number;minimumPrice:number};
 type SettlementResult={scoreDelta:number;amplifiedScore:number;performanceChangeRate:number;eventAdjustmentRate:number;finalChangeRate:number;newPrice:number};
-type Player = { id: number; name: string; team: string; pos: string; price: number; openingPrice:number; teamScore:number; change: number; volume: number; season: number; demand: number; three: number; color: string; stat: string; imageUrl?: string|null; number?: string; playerId?:string|null; gameLogs?:GameLog[]; rosterRole?:"STARTER"|"BENCH";pitcherRole?:string;comparisonGroup?:string;reliability?:number; status:PlayerStatus; event:string; maxIncrease:number; maxDecrease:number };
+type Player = { id: number; name: string; team: string; pos: string; price: number; openingPrice:number; teamScore:number; change: number; volume: number; season: number; demand: number; three: number; color: string; stat: string; imageUrl?: string|null; number?: string; playerId?:string|null; marketId?:string|null; gameLogs?:GameLog[]; rosterRole?:"STARTER"|"BENCH";pitcherRole?:string;comparisonGroup?:string;reliability?:number; status:PlayerStatus; event:string; maxIncrease:number; maxDecrease:number };
 type Holding = { playerId: number; quantity: number; average: number };
 type Account={id:string;nickname:string;role:"USER"|"ADMIN"};
 type TradeRecord={id:number;playerId:number;type:"매수"|"매도";quantity:number;price:number;date:string};
@@ -30,7 +31,7 @@ const score = (p: Player) => p.season * .4 + p.demand * .4 + p.three * .2;
 const marketHour=()=>+new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",hour:"2-digit",hour12:false}).format(new Date());
 const isTradingOpen=()=>marketHour()>=12&&marketHour()<22;
 const weightedScore=(p:Player,w:Weights,performance=p.season)=>(performance*w.season+p.demand*w.demand+p.three*w.three)/100;
-function priceHistory(p:Player,_w:Weights){
+function priceHistory(p:Player){
   return priceHistoryWithSettings(p,defaultSettlementSettings);
 }
 const defaultSettlementSettings:SettlementSettings={amplification:4,neutralZone:1,maxIncreaseRate:.05,maxDecreaseRate:.05,maximumFinalRate:.2,minimumPrice:100};
@@ -42,8 +43,8 @@ export function Ballpark() {
   const [view, setView] = useState<View>("홈");
   const [players, setPlayers] = useState(initialPlayers);
   const [selected, setSelected] = useState<Player | null>(null);
-  const [holdings, setHoldings] = useState<Holding[]>([{ playerId: 1, quantity: 8, average: 23100 }, { playerId: 5, quantity: 15, average: 6100 }]);
-  const [balance, setBalance] = useState(1000000);
+  const [holdings, setHoldings] = useState<Holding[]>([]);
+  const [balance, setBalance] = useState(0);
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("전체");
   const [sort, setSort] = useState<{key:"price"|"change";direction:"desc"|"asc"}|null>(null);
@@ -56,29 +57,71 @@ export function Ballpark() {
   const [authOpen,setAuthOpen]=useState(false);
   const [authTarget,setAuthTarget]=useState<View|null>(null);
   const [records,setRecords]=useState<TradeRecord[]>([]);
-  useEffect(()=>{if(isTradingOpen())return;setPlayers(list=>list.map(p=>{const logs=p.gameLogs||[],current=logs.at(-1)?.performanceScore??0,previous=logs.at(-2)?.performanceScore??0,result=calculatePriceSettlement(p.price,previous,current,eventRate(p),settlementSettings);return {...p,season:current,price:result.newPrice,change:+(result.finalChangeRate*100).toFixed(1)}}))},[]);
+  const [authReady,setAuthReady]=useState(false);
+  async function refreshLiveAccount(userId?:string){
+    let client:ReturnType<typeof createSupabaseBrowserClient>;
+    try { client=createSupabaseBrowserClient(); } catch { return; }
+    const marketEnvironment=process.env.NEXT_PUBLIC_APP_ENV||"production";
+    const {data:marketRows}=await client.from("players").select("id,name,team,position,comparison_group,image_url,opening_price,current_price,previous_close_price,current_adjusted_score,active").eq("environment",marketEnvironment).eq("is_test_data",false).order("name");
+    const marketPlayers=(marketRows||[]).map((row,index)=>{
+      const fallback=initialPlayers.find(player=>player.name===row.name&&player.team===row.team)||initialPlayers[index%initialPlayers.length];
+      const previous=Number(row.previous_close_price)||Number(row.current_price);
+      const current=Number(row.current_price);
+      return {...fallback,id:10_000+index,marketId:row.id,name:row.name,team:row.team,pos:row.position,imageUrl:row.image_url||fallback.imageUrl,price:current,openingPrice:Number(row.opening_price),change:previous?+(((current-previous)/previous)*100).toFixed(2):0,season:Number(row.current_adjusted_score),comparisonGroup:row.comparison_group,status:row.active?"ACTIVE":"HALTED" as PlayerStatus,stat:`${row.comparison_group} · 비교집단 상대점수 ${Number(row.current_adjusted_score).toFixed(1)}`};
+    });
+    if(marketPlayers.length) setPlayers(marketPlayers);
+    if(!userId) return;
+    const {data:profile}=await client.from("profiles").select("point_balance").eq("id",userId).maybeSingle();
+    if(profile) setBalance(Number(profile.point_balance));
+    if(!marketPlayers.length) return;
+    const idMap=new Map(marketPlayers.map(player=>[player.marketId,player.id]));
+    const [{data:portfolioRows},{data:transactionRows}]=await Promise.all([
+      client.from("portfolios").select("player_id,quantity,average_buy_price").eq("user_id",userId),
+      client.from("transactions").select("id,player_id,transaction_type,quantity,execution_price,created_at").eq("user_id",userId).order("created_at",{ascending:false}).limit(100),
+    ]);
+    setHoldings((portfolioRows||[]).flatMap(row=>{const playerId=idMap.get(row.player_id);return playerId===undefined?[]:[{playerId,quantity:Number(row.quantity),average:Number(row.average_buy_price)}]}));
+    setRecords((transactionRows||[]).flatMap(row=>{const playerId=idMap.get(row.player_id);return playerId===undefined?[]:[{id:Date.parse(row.created_at),playerId,type:row.transaction_type==="BUY"?"매수":"매도",quantity:Number(row.quantity),price:Number(row.execution_price),date:new Date(row.created_at).toLocaleString("ko-KR")}]}));
+  }
+  useEffect(()=>{
+    let active=true;
+    let client:ReturnType<typeof createSupabaseBrowserClient>;
+    try { client=createSupabaseBrowserClient(); } catch { window.setTimeout(()=>setAuthReady(true),0); return; }
+    const loadProfile=async(userId:string)=>{
+      const {data}=await client.from("profiles").select("id,nickname,role").eq("id",userId).maybeSingle();
+      if(active&&data) { setAccount({id:data.id,nickname:data.nickname,role:data.role==="ADMIN"?"ADMIN":"USER"}); void refreshLiveAccount(userId); }
+      if(active&&!data) setAccount(null);
+      if(active) setAuthReady(true);
+    };
+    client.auth.getUser().then(({data:{user}})=>{ void refreshLiveAccount(); if(user) return loadProfile(user.id); if(active){setAccount(null);setAuthReady(true);} });
+    const {data:{subscription}}=client.auth.onAuthStateChange((_event,session)=>{
+      if(session?.user) void loadProfile(session.user.id);
+      else if(active){setAccount(null);setBalance(0);setHoldings([]);setRecords([]);setAuthReady(true);}
+    });
+    return()=>{active=false;subscription.unsubscribe();};
+  },[]);
   const filtered = players.filter(p => (filter === "전체" || p.pos === filter || p.team === filter) && (p.name.includes(query) || p.team.includes(query))).sort((a,b)=>sort?(sort.direction==="desc"?b[sort.key]-a[sort.key]:a[sort.key]-b[sort.key]):a.id-b.id);
   const holdingsValue = holdings.reduce((sum, h) => sum + (players.find(p => p.id === h.playerId)?.price || 0) * h.quantity, 0);
   const cost = holdings.reduce((sum, h) => sum + h.average * h.quantity, 0);
   const total = balance + holdingsValue;
 
-  function executeTrade() {
+  async function executeTrade() {
     if (!trade || quantity < 1) return;
-    const subtotal = trade.player.price * quantity,fee=Math.max(1,Math.round(subtotal*.002));
-    const amount = trade.type==="매수"?subtotal+fee:subtotal-fee;
-    const existing = holdings.find(h => h.playerId === trade.player.id);
-    if (trade.type === "매수") {
-      if (amount > balance) return setNotice("포인트가 부족합니다.");
-      setBalance(v => v - amount);
-      setHoldings(list => existing ? list.map(h => h.playerId === trade.player.id ? { ...h, average: Math.round((h.average * h.quantity + amount) / (h.quantity + quantity)), quantity: h.quantity + quantity } : h) : [...list, { playerId: trade.player.id, quantity, average: trade.player.price }]);
-    } else {
-      if (!existing || existing.quantity < quantity) return setNotice("보유 수량이 부족합니다.");
-      setBalance(v => v + amount);
-      setHoldings(list => list.map(h => h.playerId === trade.player.id ? { ...h, quantity: h.quantity - quantity } : h).filter(h => h.quantity > 0));
+    if (!account) { setAuthOpen(true); return; }
+    // The KBO roster identifier is not the database player UUID. Orders are enabled only
+    // after the production roster has supplied marketId from Supabase.
+    if (!trade.player.marketId) return setNotice("이 선수는 아직 실거래용 데이터베이스에 등록되지 않았습니다.");
+    try {
+      const response=await fetch("/api/orders",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({playerId:trade.player.marketId,quantity,side:trade.type==="매수"?"BUY":"SELL",idempotencyKey:crypto.randomUUID()})});
+      const result=await response.json();
+      if(!response.ok) throw new Error(result.error||"ORDER_FAILED");
+      await refreshLiveAccount(account.id);
+      setNotice(`${trade.player.name} ${quantity}주 ${trade.type}가 체결되었습니다.`);
+      setTrade(null);setQuantity(1);
+    } catch(error) {
+      const message=error instanceof Error?error.message:"ORDER_FAILED";
+      const friendly:Record<string,string>={MARKET_CLOSED:"현재는 거래 시간이 아닙니다.",INSUFFICIENT_POINTS:"포인트가 부족합니다.",INSUFFICIENT_HOLDINGS:"보유 수량이 부족합니다.",PLAYER_NOT_ACTIVE:"현재 거래할 수 없는 선수입니다.",AUTH_REQUIRED:"로그인이 필요합니다."};
+      setNotice(friendly[message]||"주문 처리 중 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.");
     }
-    setPlayers(list => list.map(p => p.id === trade.player.id ? { ...p, volume: p.volume + quantity } : p));
-    setRecords(list=>[{id:Date.now(),playerId:trade.player.id,type:trade.type,quantity,price:trade.player.price,date:new Date().toLocaleString("ko-KR")},...list]);
-    setNotice(`${trade.player.name} ${quantity}주 ${trade.type}가 체결되었습니다.`); setTrade(null); setQuantity(1);
   }
   function openTrade(type:"매수"|"매도",player:Player){if(!account){setAuthOpen(true);return setNotice("로그인 후 매수·매도할 수 있습니다.")}if(!isTradingOpen())return setNotice("거래 가능 시간은 매일 12:00~22:00입니다. 장 마감 중에는 경기 기록과 다음 시세가 반영됩니다.");if(player.status!=="ACTIVE")return setNotice(player.status==="HALTED"?`${player.name} 선수는 현재 거래가 일시정지되어 있습니다.`:`${player.name} 선수는 상장폐지된 종목입니다.`);setTrade({type,player})}
   function protectedView(target:View){if(!account){setAuthTarget(target);setAuthOpen(true);return}if(target==="관리자"&&account.role!=="ADMIN")return setNotice("관리자 계정으로 로그인해 주세요.");setView(target);setSelected(null)}
@@ -97,14 +140,14 @@ export function Ballpark() {
   function updatePlayer(updated:Player){setPlayers(list=>list.map(p=>p.id===updated.id?updated:p));setSelected(current=>current?.id===updated.id?updated:current);setNotice(`${updated.name} 선수의 시장 설정을 저장했습니다.`)}
 
   return <div className="shell">
-    <header><button className="brand" onClick={() => {setView("홈");setSelected(null)}}><span>BP</span><b>Ballpark</b><small>PLAYER EXCHANGE</small></button><nav>{(["홈","선수마켓","포트폴리오","랭킹"] as View[]).map(v => <button className={view===v&&!selected?"active":""} onClick={()=>{setView(v);setSelected(null)}} key={v}>{v}</button>)}</nav><div className="wallet"><small>내 자산</small><b>{fmt(total)}</b></div>{account?<><button className="account-button" onClick={()=>protectedView("내 정보")}>{account.nickname}님</button><button className="admin" onClick={()=>protectedView("관리자")}>관리자</button></>:<button className="login-button" onClick={()=>setAuthOpen(true)}>로그인 · 회원가입</button>}</header>
+    <header><button className="brand" onClick={() => {setView("홈");setSelected(null)}}><span>BP</span><b>Ballpark</b><small>PLAYER EXCHANGE</small></button><nav>{(["홈","선수마켓","포트폴리오","랭킹"] as View[]).map(v => <button className={view===v&&!selected?"active":""} onClick={()=>{setView(v);setSelected(null)}} key={v}>{v}</button>)}</nav><div className="wallet"><small>내 자산</small><b>{fmt(total)}</b></div>{account?<><button className="account-button" onClick={()=>protectedView("내 정보")}>{account.nickname}님</button>{account.role==="ADMIN"&&<button className="admin" onClick={()=>protectedView("관리자")}>관리자</button>}</>:<button className="login-button" onClick={()=>setAuthOpen(true)} disabled={!authReady}>{authReady?"로그인 · 회원가입":"로그인 확인 중"}</button>}</header>
     {notice && <div className="toast" onClick={()=>setNotice("")}>{notice}<span>×</span></div>}
     <main>
       {selected ? <PlayerDetailV2 settlementSettings={settlementSettings} authenticated={!!account} requestLogin={()=>setAuthOpen(true)} player={players.find(p=>p.id===selected.id)||selected} weights={weights} onBack={()=>setSelected(null)} onTrade={type=>openTrade(type,players.find(p=>p.id===selected.id)||selected)}/> :
       view === "홈" ? <HomeV2 players={players} total={total} balance={balance} holdingsValue={holdingsValue} onPlayer={setSelected} onMarket={()=>setView("선수마켓")}/> :
       view === "선수마켓" ? <Market players={filtered} query={query} setQuery={setQuery} filter={filter} setFilter={setFilter} sort={sort} toggleSort={toggleSort} onPlayer={setSelected} onTrade={openTrade}/> :
       view === "포트폴리오" ? <Portfolio players={players} holdings={holdings} balance={balance} value={holdingsValue} cost={cost}/> :
-      view === "랭킹" ? <Ranking total={total}/> : view === "내 정보"&&account ? <MyAccount account={account} setAccount={setAccount} records={records} players={players} logout={()=>{setAccount(null);setView("홈")}}/> : <><Admin players={players} weights={weights} setWeights={setWeights} updatePrices={updatePrices} listPlayer={listPlayer} updatePlayer={updatePlayer}/><SettlementSettingsCard settings={settlementSettings} setSettings={setSettlementSettings}/></>} 
+      view === "랭킹" ? <Ranking total={total}/> : view === "내 정보"&&account ? <MyAccount account={account} setAccount={setAccount} records={records} players={players} logout={async()=>{try{await createSupabaseBrowserClient().auth.signOut();}finally{setAccount(null);setView("홈");}}}/> : <><Admin players={players} weights={weights} setWeights={setWeights} updatePrices={updatePrices} listPlayer={listPlayer} updatePlayer={updatePlayer}/><SettlementSettingsCard settings={settlementSettings} setSettings={setSettlementSettings}/></>} 
     </main>
     {trade && <TradeModalV2 trade={trade} quantity={quantity} setQuantity={setQuantity} balance={balance} holding={holdings.find(h=>h.playerId===trade.player.id)?.quantity||0} close={()=>setTrade(null)} execute={executeTrade}/>} 
     {authOpen&&<AuthModal close={()=>{setAuthOpen(false);setAuthTarget(null)}} success={user=>{setAccount(user);setAuthOpen(false);if(authTarget){if(authTarget!=="관리자"||user.role==="ADMIN"){setView(authTarget);setSelected(null)}else setNotice("관리자 계정으로 로그인해 주세요.")}setAuthTarget(null)}}/>}
@@ -145,7 +188,7 @@ function Market({players,query,setQuery,filter,setFilter,sort,toggleSort,onPlaye
   </section>
 }
 
-function PlayerDetail({player,weights,onBack,onTrade}:{player:Player;weights:Weights;onBack:()=>void;onTrade:(t:"매수"|"매도")=>void}) { const history=priceHistory(player,weights);const visible=history.slice(-28);const prices=visible.map(v=>v.price);const min=Math.min(...prices,0),max=Math.max(...prices,1);const c=weightedScore(player,weights); return <section className="page detail"><button className="back" onClick={onBack}>← 선수 마켓</button><div className="detail-head"><PlayerMark p={player}/><div><p>{player.team} · {player.pos} · 1군 등록</p><h1>{player.name} <small>#{player.number||"-"}</small></h1><span>{player.stat}</span></div><div className="quote"><small>현재가</small><b>{fmt(player.price)}</b><em className={player.change>=0?"up":"down"}>{player.change>0?"▲":"▼"} {Math.abs(player.change)}%</em></div><button className="buy" onClick={()=>onTrade("매수")}>매수</button><button className="sell" onClick={()=>onTrade("매도")}>매도</button></div><div className="detail-grid"><div className="chart-card"><div className="title"><div><small>2026 OFFICIAL GAME HISTORY</small><h2>개막 후 가격 흐름</h2></div><span className="history-count">공식 기록 {history.length}경기</span></div>{visible.length?<><div className="big-chart">{visible.map((point,i)=><i title={`${point.date} ${fmt(point.price)}`} key={i} style={{height:`${18+(point.price-min)/(max-min||1)*82}%`}}/>)}</div><div className="chart-axis"><span>{visible[0]?.date.slice(5)}</span><span>관리자 비율 실시간 반영</span><span>{visible.at(-1)?.date.slice(5)}</span></div></>:<div className="empty-history">아직 2026 시즌 공식 출전 기록이 없습니다.</div>}</div><div className="why"><p className="eyebrow">WHY THIS PRICE?</p><h2>가격은 왜 움직였나요?</h2><p>관리자가 정한 {weights.season}·{weights.demand}·{weights.three} 비율로 매 경기 다시 계산합니다.</p><Score label="시즌 경기력" value={player.season} weight={`${weights.season}%`}/><Score label="시장 수급" value={player.demand} weight={`${weights.demand}%`}/><Score label="최근 3년" value={player.three} weight={`${weights.three}%`}/><div className="composite"><span>최종 종합점수</span><b>{c>0?"+":""}{c.toFixed(1)}</b></div></div></div><div className="history-card"><div><p className="eyebrow">PRICE HISTORY</p><h2>경기별 가격 히스토리</h2></div><div className="history-table"><div className="history-row head"><span>경기일</span><span>상대</span><span>경기 점수</span><span>종합 점수</span><span>계산 가격</span><span>등락률</span></div>{history.slice().reverse().slice(0,12).map(row=><div className="history-row" key={`${row.date}-${row.opponent}`}><b>{row.date.slice(5)}</b><span>{row.opponent}</span><span className={row.performanceScore>=0?"up":"down"}>{row.performanceScore>0?"+":""}{row.performanceScore}</span><span>{row.composite>0?"+":""}{row.composite}</span><b>{fmt(row.price)}</b><b className={row.change>=0?"up":"down"}>{row.change>0?"+":""}{row.change}%</b></div>)}{!history.length&&<div className="empty-history">출전 기록이 생기면 자동으로 표시됩니다.</div>}</div></div><div className="metrics"><div><small>거래량</small><b>{player.volume.toLocaleString()}주</b></div><div><small>매수 비중</small><b>68%</b></div><div><small>시즌 반영 시작</small><b>{history[0]?.date||"첫 출전 대기"}</b></div><div><small>시장 평가</small><b className={c>=0?"up":"down"}>{c>=0?"상승":"하락"} 우위</b></div></div></section> }
+function PlayerDetail({player,weights,onBack,onTrade}:{player:Player;weights:Weights;onBack:()=>void;onTrade:(t:"매수"|"매도")=>void}) { const history=priceHistory(player);const visible=history.slice(-28);const prices=visible.map(v=>v.price);const min=Math.min(...prices,0),max=Math.max(...prices,1);const c=weightedScore(player,weights); return <section className="page detail"><button className="back" onClick={onBack}>← 선수 마켓</button><div className="detail-head"><PlayerMark p={player}/><div><p>{player.team} · {player.pos} · 1군 등록</p><h1>{player.name} <small>#{player.number||"-"}</small></h1><span>{player.stat}</span></div><div className="quote"><small>현재가</small><b>{fmt(player.price)}</b><em className={player.change>=0?"up":"down"}>{player.change>0?"▲":"▼"} {Math.abs(player.change)}%</em></div><button className="buy" onClick={()=>onTrade("매수")}>매수</button><button className="sell" onClick={()=>onTrade("매도")}>매도</button></div><div className="detail-grid"><div className="chart-card"><div className="title"><div><small>2026 OFFICIAL GAME HISTORY</small><h2>개막 후 가격 흐름</h2></div><span className="history-count">공식 기록 {history.length}경기</span></div>{visible.length?<><div className="big-chart">{visible.map((point,i)=><i title={`${point.date} ${fmt(point.price)}`} key={i} style={{height:`${18+(point.price-min)/(max-min||1)*82}%`}}/>)}</div><div className="chart-axis"><span>{visible[0]?.date.slice(5)}</span><span>관리자 비율 실시간 반영</span><span>{visible.at(-1)?.date.slice(5)}</span></div></>:<div className="empty-history">아직 2026 시즌 공식 출전 기록이 없습니다.</div>}</div><div className="why"><p className="eyebrow">WHY THIS PRICE?</p><h2>가격은 왜 움직였나요?</h2><p>관리자가 정한 {weights.season}·{weights.demand}·{weights.three} 비율로 매 경기 다시 계산합니다.</p><Score label="시즌 경기력" value={player.season} weight={`${weights.season}%`}/><Score label="시장 수급" value={player.demand} weight={`${weights.demand}%`}/><Score label="최근 3년" value={player.three} weight={`${weights.three}%`}/><div className="composite"><span>최종 종합점수</span><b>{c>0?"+":""}{c.toFixed(1)}</b></div></div></div><div className="history-card"><div><p className="eyebrow">PRICE HISTORY</p><h2>경기별 가격 히스토리</h2></div><div className="history-table"><div className="history-row head"><span>경기일</span><span>상대</span><span>경기 점수</span><span>종합 점수</span><span>계산 가격</span><span>등락률</span></div>{history.slice().reverse().slice(0,12).map(row=><div className="history-row" key={`${row.date}-${row.opponent}`}><b>{row.date.slice(5)}</b><span>{row.opponent}</span><span className={row.performanceScore>=0?"up":"down"}>{row.performanceScore>0?"+":""}{row.performanceScore}</span><span>{row.composite>0?"+":""}{row.composite}</span><b>{fmt(row.price)}</b><b className={row.change>=0?"up":"down"}>{row.change>0?"+":""}{row.change}%</b></div>)}{!history.length&&<div className="empty-history">출전 기록이 생기면 자동으로 표시됩니다.</div>}</div></div><div className="metrics"><div><small>거래량</small><b>{player.volume.toLocaleString()}주</b></div><div><small>매수 비중</small><b>68%</b></div><div><small>시즌 반영 시작</small><b>{history[0]?.date||"첫 출전 대기"}</b></div><div><small>시장 평가</small><b className={c>=0?"up":"down"}>{c>=0?"상승":"하락"} 우위</b></div></div></section> }
 function Score({label,value,weight}:{label:string;value:number;weight:string}) { return <div className="score-row"><div><b>{label}</b><small>가중치 {weight}</small></div><span><i style={{width:Math.abs(value)+"%"}} className={value>=0?"positive":"negative"}/></span><b className={value>=0?"up":"down"}>{value>0?"+":""}{value}</b></div> }
 
 function PlayerDetailV2({player,weights,settlementSettings,authenticated,requestLogin,onBack,onTrade}:{player:Player;weights:Weights;settlementSettings:SettlementSettings;authenticated:boolean;requestLogin:()=>void;onBack:()=>void;onTrade:(t:"매수"|"매도")=>void}){
@@ -195,7 +238,44 @@ function IpoModal({close,submit}:{close:()=>void;submit:(player:Omit<Player,"id"
 function TradeModal({trade,quantity,setQuantity,balance,holding,close,execute}:{trade:{type:"매수"|"매도";player:Player};quantity:number;setQuantity:(n:number)=>void;balance:number;holding:number;close:()=>void;execute:()=>void}) { const amount=trade.player.price*quantity; return <div className="modal-bg" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modal"><button className="x" onClick={close}>×</button><p className="eyebrow">MARKET ORDER</p><h2>{trade.player.name} {trade.type}</h2><div className="trade-player"><PlayerMark p={trade.player}/><span><b>{trade.player.name}</b><small>{trade.player.team} · 현재가</small></span><strong>{fmt(trade.player.price)}</strong></div><label className="qty"><span>주문 수량</span><div><button onClick={()=>setQuantity(Math.max(1,quantity-1))}>−</button><input type="number" min="1" value={quantity} onChange={e=>setQuantity(Math.max(1,+e.target.value))}/><button onClick={()=>setQuantity(quantity+1)}>＋</button></div></label><div className="summary"><span>총 주문금액 <b>{fmt(amount)}</b></span><span>현재 보유 <b>{holding}주</b></span><span>거래 후 포인트 <b>{fmt(trade.type==="매수"?balance-amount:balance+amount)}</b></span></div><button className={trade.type==="매수"?"confirm buy":"confirm sell"} onClick={execute}>{trade.type} 주문 체결</button><small className="disclaimer">실제 현금과 무관한 가상 포인트 거래입니다.</small></div></div> }
 function TradeModalV2({trade,quantity,setQuantity,balance,holding,close,execute}:{trade:{type:"매수"|"매도";player:Player};quantity:number;setQuantity:(n:number)=>void;balance:number;holding:number;close:()=>void;execute:()=>void}){const subtotal=trade.player.price*quantity,fee=Math.max(1,Math.round(subtotal*.002)),total=trade.type==="매수"?subtotal+fee:subtotal-fee;return <div className="modal-bg"><div className="modal"><button className="x" onClick={close}>×</button><p className="eyebrow">CENTRAL MARKET ORDER</p><h2>{trade.player.name} {trade.type}</h2><div className="trade-player"><PlayerMark p={trade.player}/><span><b>{trade.player.name}</b><small>중앙 시스템 즉시 체결</small></span><strong>{fmt(trade.player.price)}</strong></div><label className="qty"><span>주문 수량</span><div><button onClick={()=>setQuantity(Math.max(1,quantity-1))}>−</button><input type="number" min="1" value={quantity} onChange={e=>setQuantity(Math.max(1,+e.target.value))}/><button onClick={()=>setQuantity(quantity+1)}>＋</button></div></label><div className="summary"><span>주문금액 <b>{fmt(subtotal)}</b></span><span>{trade.type} 수수료 0.2% <b>{fmt(fee)}</b></span><span>{trade.type==="매수"?"총 결제액":"실제 수령액"} <b>{fmt(total)}</b></span><span>거래 후 포인트 <b>{fmt(trade.type==="매수"?balance-total:balance+total)}</b></span></div><button disabled={trade.type==="매수"?total>balance:quantity>holding} className={trade.type==="매수"?"confirm buy":"confirm sell"} onClick={execute}>{trade.type} 즉시 체결</button><small className="disclaimer">사용자 간 호가가 아닌 중앙 시스템 상대 거래입니다.</small></div></div>}
 
-function AuthModal({close,success}:{close:()=>void;success:(account:Account)=>void}){const [mode,setMode]=useState<"login"|"signup">("login");const [id,setId]=useState("");const [password,setPassword]=useState("");const [nickname,setNickname]=useState("");const [error,setError]=useState("");function submit(e:React.FormEvent){e.preventDefault();if(mode==="login"&&id==="junghuck6619"&&password==="7870")return success({id,nickname:"관리자",role:"ADMIN"});if(mode==="signup"){if(!id.trim()||password.length<4||!nickname.trim())return setError("아이디, 4자리 이상 비밀번호, 닉네임을 입력해 주세요.");return success({id:id.trim(),nickname:nickname.trim(),role:"USER"})}if(id.trim()&&password.length>=4)return success({id:id.trim(),nickname:id.trim(),role:"USER"});setError("아이디와 비밀번호를 확인해 주세요.")}return <div className="modal-bg"><form className="modal auth-modal" onSubmit={submit}><button type="button" className="x" onClick={close}>×</button><p className="eyebrow">BALLPARK ACCOUNT</p><h2>{mode==="login"?"로그인":"회원가입"}</h2><div className="auth-tabs"><button type="button" className={mode==="login"?"active":""} onClick={()=>setMode("login")}>로그인</button><button type="button" className={mode==="signup"?"active":""} onClick={()=>setMode("signup")}>회원가입</button></div><label><span>아이디</span><input required value={id} onChange={e=>setId(e.target.value)} placeholder="아이디 입력"/></label><label><span>비밀번호</span><input required type="password" value={password} onChange={e=>setPassword(e.target.value)} placeholder="비밀번호 입력"/></label>{mode==="signup"&&<label><span>닉네임</span><input required value={nickname} onChange={e=>setNickname(e.target.value)} placeholder="마켓에서 사용할 닉네임"/></label>}{error&&<p className="auth-error">{error}</p>}<button className="confirm auth-confirm">{mode==="login"?"로그인":"계정 만들기"}</button><small className="auth-help">로그인해야 차트 열람과 매수·매도가 가능합니다.</small></form></div>}
+function AuthModal({close,success}:{close:()=>void;success:(account:Account)=>void}){
+  const [mode,setMode]=useState<"login"|"signup">("login");
+  const [email,setEmail]=useState("");
+  const [password,setPassword]=useState("");
+  const [nickname,setNickname]=useState("");
+  const [terms,setTerms]=useState(false);
+  const [privacy,setPrivacy]=useState(false);
+  const [ageConfirmed,setAgeConfirmed]=useState(false);
+  const [marketing,setMarketing]=useState(false);
+  const [error,setError]=useState("");
+  const [message,setMessage]=useState("");
+  const [busy,setBusy]=useState(false);
+  async function submit(e:React.FormEvent){
+    e.preventDefault();setError("");setMessage("");
+    if(!email.trim()||password.length<8) return setError("이메일과 8자 이상 비밀번호를 입력해 주세요.");
+    if(mode==="signup"&&(!nickname.trim()||!terms||!privacy||!ageConfirmed)) return setError("닉네임, 필수 약관 동의와 만 14세 이상 확인이 필요합니다.");
+    let client:ReturnType<typeof createSupabaseBrowserClient>;
+    try { client=createSupabaseBrowserClient(); } catch { return setError("로그인 서비스를 준비 중입니다. 잠시 후 다시 시도해 주세요."); }
+    setBusy(true);
+    try {
+      if(mode==="signup"){
+        const {error:signUpError}=await client.auth.signUp({email:email.trim(),password,options:{emailRedirectTo:`${window.location.origin}/auth/callback`,data:{nickname:nickname.trim(),terms_agreed:true,privacy_agreed:true,marketing_agreed:marketing}}});
+        if(signUpError) throw signUpError;
+        setMessage("인증 메일을 보냈습니다. 메일의 링크를 누른 뒤 로그인해 주세요.");
+        return;
+      }
+      const {data,error:signInError}=await client.auth.signInWithPassword({email:email.trim(),password});
+      if(signInError||!data.user) throw signInError||new Error("LOGIN_FAILED");
+      const {data:profile,error:profileError}=await client.from("profiles").select("id,nickname,role").eq("id",data.user.id).single();
+      if(profileError||!profile) throw profileError||new Error("PROFILE_NOT_READY");
+      success({id:profile.id,nickname:profile.nickname,role:profile.role==="ADMIN"?"ADMIN":"USER"});
+    } catch(cause) {
+      const code=cause instanceof Error?cause.message:"";
+      setError(code.toLowerCase().includes("email not confirmed")?"이메일 인증을 먼저 완료해 주세요.":"이메일 또는 비밀번호를 확인해 주세요.");
+    } finally { setBusy(false); }
+  }
+  return <div className="modal-bg"><form className="modal auth-modal" onSubmit={submit}><button type="button" className="x" onClick={close}>×</button><p className="eyebrow">BALLPARK ACCOUNT</p><h2>{mode==="login"?"로그인":"회원가입"}</h2><div className="auth-tabs"><button type="button" className={mode==="login"?"active":""} onClick={()=>{setMode("login");setError("");setMessage("")}}>로그인</button><button type="button" className={mode==="signup"?"active":""} onClick={()=>{setMode("signup");setError("");setMessage("")}}>회원가입</button></div><label><span>이메일</span><input required type="email" autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)} placeholder="name@example.com"/></label><label><span>비밀번호</span><input required minLength={8} type="password" autoComplete={mode==="login"?"current-password":"new-password"} value={password} onChange={e=>setPassword(e.target.value)} placeholder="8자 이상 입력"/></label>{mode==="signup"&&<><label><span>닉네임</span><input required maxLength={20} value={nickname} onChange={e=>setNickname(e.target.value)} placeholder="마켓에서 사용할 닉네임"/></label><div className="auth-consents"><label><input type="checkbox" checked={terms} onChange={e=>setTerms(e.target.checked)}/> <a href="/terms" target="_blank">서비스 이용약관</a> 필수 동의</label><label><input type="checkbox" checked={privacy} onChange={e=>setPrivacy(e.target.checked)}/> <a href="/privacy" target="_blank">개인정보처리방침</a> 필수 동의</label><label><input type="checkbox" checked={ageConfirmed} onChange={e=>setAgeConfirmed(e.target.checked)}/> 만 14세 이상입니다</label><label><input type="checkbox" checked={marketing} onChange={e=>setMarketing(e.target.checked)}/> 마케팅 정보 수신 동의 (선택)</label></div></>}{error&&<p className="auth-error">{error}</p>}{message&&<p className="auth-help">{message}</p>}<button disabled={busy} className="confirm auth-confirm">{busy?"처리 중…":mode==="login"?"로그인":"인증 메일 보내기"}</button><small className="auth-help">실제 현금과 무관한 가상 포인트 서비스입니다.</small></form></div>
+}
 
-function MyAccount({account,setAccount,records,players,logout}:{account:Account;setAccount:(a:Account)=>void;records:TradeRecord[];players:Player[];logout:()=>void}){const [editing,setEditing]=useState(false);const [nickname,setNickname]=useState(account.nickname);return <section className="page account-page"><p className="eyebrow">MY BALLPARK</p><div className="account-head"><div><span className="profile-avatar">{account.nickname[0]}</span><div><h1>{account.nickname}님</h1><p>@{account.id} · {account.role==="ADMIN"?"관리자 계정":"일반 회원"}</p></div></div><div><button onClick={()=>setEditing(true)}>정보 수정</button><button className="logout" onClick={logout}>로그아웃</button></div></div><div className="account-grid"><div className="account-card"><small>전체 거래</small><b>{records.length}건</b><p>매수 {records.filter(r=>r.type==="매수").length}건 · 매도 {records.filter(r=>r.type==="매도").length}건</p></div><div className="account-card"><small>가입 계정</small><b>{account.role==="ADMIN"?"ADMIN":"MEMBER"}</b><p>Ballpark 개인 거래 기록</p></div></div><div className="history-card"><p className="eyebrow">TRANSACTION HISTORY</p><h2>내 거래 내역</h2><div className="transaction-list">{records.map(r=>{const p=players.find(p=>p.id===r.playerId);return <div key={r.id}><span className={`trade-type ${r.type==="매수"?"buy":"sell"}`}>{r.type}</span><span><b>{p?.name||"선수"}</b><small>{r.date}</small></span><span><b>{r.quantity}주</b><small>체결 수량</small></span><span><b>{fmt(r.price)}</b><small>체결 가격</small></span><strong>{fmt(r.price*r.quantity)}</strong></div>})}{!records.length&&<div className="empty-history">아직 거래 내역이 없습니다.</div>}</div></div>{editing&&<div className="modal-bg"><form className="modal" onSubmit={e=>{e.preventDefault();setAccount({...account,nickname:nickname.trim()||account.nickname});setEditing(false)}}><button type="button" className="x" onClick={()=>setEditing(false)}>×</button><p className="eyebrow">PROFILE EDIT</p><h2>정보 수정</h2><label className="profile-edit"><span>닉네임</span><input value={nickname} onChange={e=>setNickname(e.target.value)}/></label><button className="confirm auth-confirm">변경사항 저장</button></form></div>}</section>}
+function MyAccount({account,setAccount,records,players,logout}:{account:Account;setAccount:(a:Account)=>void;records:TradeRecord[];players:Player[];logout:()=>void|Promise<void>}){const [editing,setEditing]=useState(false);const [nickname,setNickname]=useState(account.nickname);const [error,setError]=useState("");async function saveProfile(e:React.FormEvent){e.preventDefault();const next=nickname.trim();if(!next)return setError("닉네임을 입력해 주세요.");try{const client=createSupabaseBrowserClient();const {error:updateError}=await client.from("profiles").update({nickname:next}).eq("id",account.id);if(updateError)throw updateError;setAccount({...account,nickname:next});setEditing(false)}catch{setError("닉네임 저장에 실패했습니다. 잠시 후 다시 시도해 주세요.")}}return <section className="page account-page"><p className="eyebrow">MY BALLPARK</p><div className="account-head"><div><span className="profile-avatar">{account.nickname[0]}</span><div><h1>{account.nickname}님</h1><p>@{account.id} · {account.role==="ADMIN"?"관리자 계정":"일반 회원"}</p></div></div><div><button onClick={()=>setEditing(true)}>정보 수정</button><button className="logout" onClick={()=>void logout()}>로그아웃</button></div></div><div className="account-grid"><div className="account-card"><small>전체 거래</small><b>{records.length}건</b><p>매수 {records.filter(r=>r.type==="매수").length}건 · 매도 {records.filter(r=>r.type==="매도").length}건</p></div><div className="account-card"><small>가입 계정</small><b>{account.role==="ADMIN"?"ADMIN":"MEMBER"}</b><p>Ballpark 개인 거래 기록</p></div></div><div className="history-card"><p className="eyebrow">TRANSACTION HISTORY</p><h2>내 거래 내역</h2><div className="transaction-list">{records.map(r=>{const p=players.find(p=>p.id===r.playerId);return <div key={r.id}><span className={`trade-type ${r.type==="매수"?"buy":"sell"}`}>{r.type}</span><span><b>{p?.name||"선수"}</b><small>{r.date}</small></span><span><b>{r.quantity}주</b><small>체결 수량</small></span><span><b>{fmt(r.price)}</b><small>체결 가격</small></span><strong>{fmt(r.price*r.quantity)}</strong></div>})}{!records.length&&<div className="empty-history">아직 거래 내역이 없습니다.</div>}</div></div>{editing&&<div className="modal-bg"><form className="modal" onSubmit={saveProfile}><button type="button" className="x" onClick={()=>setEditing(false)}>×</button><p className="eyebrow">PROFILE EDIT</p><h2>정보 수정</h2><label className="profile-edit"><span>닉네임</span><input value={nickname} onChange={e=>setNickname(e.target.value)}/></label>{error&&<p className="auth-error">{error}</p>}<button className="confirm auth-confirm">변경사항 저장</button></form></div>}</section>}
 function PlayerMark({p}:{p:Player}) { return <span className="player-mark" role="img" aria-label={`${p.name} KBO 등록 사진`} style={{"--player":p.color,"--tone":`${(p.id*37)%360}`} as React.CSSProperties}><i className="portrait-head"/><i className="portrait-body"/>{p.imageUrl&&<img src={p.imageUrl} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display="none"}}/>}{p.rosterRole==="BENCH"&&<small className="bench-badge">후보</small>}</span> }
