@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import rosterData from "./data/kbo-roster.json";
 import { createSupabaseBrowserClient } from "../lib/supabase/browser";
+import { AdminOperations } from "./admin-operations";
 
 type PlayerStatus="ACTIVE"|"HALTED"|"DELISTED";
 type GameLog={date:string;opponent:string;rawScore:number;performanceScore:number;sampleSize?:number;reliability?:number;groupAverage?:number};
@@ -147,7 +148,7 @@ export function Ballpark() {
       view === "홈" ? <HomeV2 players={players} total={total} balance={balance} holdingsValue={holdingsValue} onPlayer={setSelected} onMarket={()=>setView("선수마켓")}/> :
       view === "선수마켓" ? <Market players={filtered} query={query} setQuery={setQuery} filter={filter} setFilter={setFilter} sort={sort} toggleSort={toggleSort} onPlayer={setSelected} onTrade={openTrade}/> :
       view === "포트폴리오" ? <Portfolio players={players} holdings={holdings} balance={balance} value={holdingsValue} cost={cost}/> :
-      view === "랭킹" ? <Ranking total={total}/> : view === "내 정보"&&account ? <MyAccount account={account} setAccount={setAccount} records={records} players={players} logout={async()=>{try{await createSupabaseBrowserClient().auth.signOut();}finally{setAccount(null);setView("홈");}}}/> : <><Admin players={players} weights={weights} setWeights={setWeights} updatePrices={updatePrices} listPlayer={listPlayer} updatePlayer={updatePlayer}/><SettlementSettingsCard settings={settlementSettings} setSettings={setSettlementSettings}/></>} 
+      view === "랭킹" ? <Ranking total={total}/> : view === "내 정보"&&account ? <MyAccount account={account} setAccount={setAccount} records={records} players={players} logout={async()=>{try{await createSupabaseBrowserClient().auth.signOut();}finally{setAccount(null);setView("홈");}}}/> : <><AdminOperations/><Admin players={players} weights={weights} setWeights={setWeights} updatePrices={updatePrices} listPlayer={listPlayer} updatePlayer={updatePlayer}/><SettlementSettingsCard settings={settlementSettings} setSettings={setSettlementSettings}/></>} 
     </main>
     {trade && <TradeModalV2 trade={trade} quantity={quantity} setQuantity={setQuantity} balance={balance} holding={holdings.find(h=>h.playerId===trade.player.id)?.quantity||0} close={()=>setTrade(null)} execute={executeTrade}/>} 
     {authOpen&&<AuthModal close={()=>{setAuthOpen(false);setAuthTarget(null)}} success={user=>{setAccount(user);setAuthOpen(false);if(authTarget){if(authTarget!=="관리자"||user.role==="ADMIN"){setView(authTarget);setSelected(null)}else setNotice("관리자 계정으로 로그인해 주세요.")}setAuthTarget(null)}}/>}
