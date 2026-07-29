@@ -16,7 +16,7 @@ type Account={id:string;nickname:string;role:"USER"|"ADMIN"};
 type TradeRecord={id:number;playerId:number;type:"매수"|"매도";quantity:number;price:number;date:string};
 type View = "홈" | "선수마켓" | "포트폴리오" | "랭킹" | "내 정보" | "관리자";
 
-const teamSeeds = rosterData.clubs.map(club=>({...club,players:club.players.map(player=>[player.name,player.pos,player.imageUrl,player.number,player.playerId,player.gameLogs,player.rosterRole,player.pitcherRole,player.comparisonGroup,player.reliability,player.seasonRelativeScore] as const)}));
+const teamSeeds = rosterData.clubs.map(club=>({...club,players:club.players.map(player=>[player.name,player.pos,player.imageUrl,player.number,player.playerId,player.gameLogs,player.rosterRole as Player["rosterRole"],player.pitcherRole,player.comparisonGroup,player.reliability,player.seasonRelativeScore] as const)}));
 
 const changePattern=[4.8,-1.7,2.6,0.9,-3.2,6.1,-0.6,3.4,-2.1,1.3];
 const initialPlayers: Player[] = teamSeeds.flatMap((club,ti)=>club.players.map(([name,pos,imageUrl,number,playerId,gameLogs,rosterRole,pitcherRole,comparisonGroup,reliability,seasonRelativeScore],pi)=>{
